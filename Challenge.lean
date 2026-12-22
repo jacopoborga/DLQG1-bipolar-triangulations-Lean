@@ -24,7 +24,6 @@ are the longest and shortest directed path lengths of Definition 1.2.
 -/
 
 @[expose] public noncomputable section
-
 /-! ## The KMSW procedure -/
 namespace DirectedDistances
 open Quiver MeasureTheory
@@ -65,52 +64,44 @@ def kmswInit : State where
   triangles := []; active := 0; UL := [0]; UR := []; LL := []; LR := [0]
 /-- Adds an edge with west end `a` and east end `b`; it is a missing edge if `p` is false. -/
 def State.addEdge (s : State) (a b : ℕ) (p : Bool) : State :=
-  { s with
-    nextEdge := s.nextEdge + 1
-    west := fun e => if e = s.nextEdge then a else s.west e
-    east := fun e => if e = s.nextEdge then b else s.east e
-    present := fun e => if e = s.nextEdge then p else s.present e }
+  { s with nextEdge := s.nextEdge + 1
+           west := fun e => if e = s.nextEdge then a else s.west e
+           east := fun e => if e = s.nextEdge then b else s.east e
+           present := fun e => if e = s.nextEdge then p else s.present e }
 /-- The number of codes, 3, is not 0. -/
 theorem kmswCodeStep._proof_1 : @NeZero ℕ (@Zero.ofOfNat0 ℕ _) ((2 : ℕ) + 1) := by sorry
-section
-attribute [local instance 1000000] kmswCodeStep._proof_1
+attribute [local instance 1000000] kmswCodeStep._proof_1 in
 /-- The increment coded by `c`: 0 is left, 1 is up and 2 is down. -/
 def kmswCodeStep (c : Fin 3) : Step := if c = 0 then .left else if c = 1 then .up else .down
-end
 /-- One step of the KMSW procedure (Definition 3.3). A down step makes the first upper-right missing
 edge active, or adds a new active edge at the end of the old one. Left and up steps add a triangle
 with a new active edge; its third edge is new and missing, except in a left step that can use the
 next upper-left edge. -/
 def kmswStepOfStep (s : State) : Step → State
   | .down => match s.UR with
-    | e :: es => { s with
-        active := e, UL := s.UL ++ [e], UR := es
-        present := fun f => if f = e then true else s.present f }
+    | e :: es => { s with active := e, UL := s.UL ++ [e], UR := es
+                          present := fun f => if f = e then true else s.present f }
     | [] =>
       let t := s.addEdge (s.east s.active) s.nextVertex true
-      { t with
-        nextVertex := s.nextVertex + 1, active := s.nextEdge
-        UL := s.UL ++ [s.nextEdge], LR := s.LR ++ [s.nextEdge] }
+      { t with nextVertex := s.nextVertex + 1, active := s.nextEdge
+               UL := s.UL ++ [s.nextEdge], LR := s.LR ++ [s.nextEdge] }
   | .left => match s.UL.dropLast.reverse with
     | e :: es =>
       let t := s.addEdge (s.west e) (s.east s.active) true
-      { t with
-        active := s.nextEdge, UL := es.reverse ++ [s.nextEdge]
-        triangles := s.triangles ++ [(s.active, s.nextEdge, e)] }
+      { t with active := s.nextEdge, UL := es.reverse ++ [s.nextEdge]
+               triangles := s.triangles ++ [(s.active, s.nextEdge, e)] }
     | [] =>
       let t := s.addEdge s.nextVertex (s.east s.active) true
       let u := t.addEdge s.nextVertex (s.west s.active) false
-      { u with
-        nextVertex := s.nextVertex + 1, active := s.nextEdge
-        UL := [s.nextEdge], LL := (s.nextEdge + 1) :: s.LL
-        triangles := s.triangles ++ [(s.active, s.nextEdge, s.nextEdge + 1)] }
+      { u with nextVertex := s.nextVertex + 1, active := s.nextEdge
+               UL := [s.nextEdge], LL := (s.nextEdge + 1) :: s.LL
+               triangles := s.triangles ++ [(s.active, s.nextEdge, s.nextEdge + 1)] }
   | .up =>
     let t := s.addEdge (s.west s.active) s.nextVertex true
     let u := t.addEdge s.nextVertex (s.east s.active) false
-    { u with
-      nextVertex := s.nextVertex + 1, active := s.nextEdge
-      UL := s.UL.dropLast ++ [s.nextEdge], UR := (s.nextEdge + 1) :: s.UR
-      triangles := s.triangles ++ [(s.active, s.nextEdge, s.nextEdge + 1)] }
+    { u with nextVertex := s.nextVertex + 1, active := s.nextEdge
+             UL := s.UL.dropLast ++ [s.nextEdge], UR := (s.nextEdge + 1) :: s.UR
+             triangles := s.triangles ++ [(s.active, s.nextEdge, s.nextEdge + 1)] }
 /-- One KMSW step, with the increment given by its code `c`. -/
 def kmswStep (s : State) (c : Fin 3) : State := kmswStepOfStep s (kmswCodeStep c)
 /-- The map `m_n` built by the first `n` KMSW steps of the walk with increment codes `w`. -/
@@ -156,24 +147,27 @@ def kmswLLCreatedEdge (w : ℕ → Fin 3) (m : ℕ) : ℕ := (kmswStage w m).nex
 structure BoundaryHitWitnesses (w : ℕ → Fin 3) : Prop where
   rightHit : ∀ k : ℤ, 1 ≤ k → ∃ n, R w n = -k
   leftHit : ∀ k : ℤ, k ≤ -1 → ∃ n, L w n = k
+/-- A positive integer is at least 1. -/
+theorem boundaryHitTime._proof_2 (k : ℤ) (hk : 0 < k) : 1 ≤ k := by sorry
+/-- An integer that is neither 0 nor positive is at most `-1`. -/
+theorem boundaryHitTime._proof_4 (k : ℤ) (hk0 : ¬ k = 0) (hk : ¬ 0 < k) : k ≤ -1 := by sorry
+/-- For `k ≥ 1` there is a time when `R = -k`. -/
+theorem boundaryHitTime._proof_5 (w : ℕ → Fin 3) (h : BoundaryHitWitnesses w) (k : ℤ)
+    (hk : 0 < k) : ∃ n, R w n = -k := h.rightHit k (boundaryHitTime._proof_2 k hk)
+/-- For `k ≤ -1` there is a time when `L = k`. -/
+theorem boundaryHitTime._proof_6 (w : ℕ → Fin 3) (h : BoundaryHitWitnesses w) (k : ℤ)
+    (h0 : ¬ k = 0) (hk : ¬ 0 < k) : ∃ n, L w n = k := h.leftHit k (boundaryHitTime._proof_4 k h0 hk)
 /-- The time `τ_k` when `x_k` is first the initial vertex of the active edge: 0 for `k = 0`, the
 first time `R = -k` for `k ≥ 1`, and the first time `L = k` for `k ≤ -1`. -/
 def boundaryHitTime (w : ℕ → Fin 3) (h : BoundaryHitWitnesses w) (k : ℤ) : ℕ := by
-  classical
-  by_cases hk0 : k = 0
-  · exact 0
-  · by_cases hkpos : 0 < k
-    · exact Nat.find (h.rightHit k (by omega))
-    · exact Nat.find (h.leftHit k (by omega))
+  classical exact if hk0 : k = 0 then 0
+    else if hk : 0 < k then Nat.find (boundaryHitTime._proof_5 w h k hk)
+    else Nat.find (boundaryHitTime._proof_6 w h k hk0 hk)
 /-- The boundary vertex `x_k` of `M_{0,∞}`, numbered from west to east with `λ_0 = (x_0,x_1)`. For
 other `k` it is the initial vertex of the active edge at time `τ_k`. -/
 def boundaryVertex (w : ℕ → Fin 3) (h : BoundaryHitWitnesses w) (k : ℤ) : ℕ := by
-  classical
-  by_cases hk0 : k = 0
-  · exact 0
-  · by_cases hk1 : k = 1
-    · exact 1
-    · exact activeInitial w (boundaryHitTime w h k)
+  classical exact if hk0 : k = 0 then 0 else if hk1 : k = 1 then 1
+    else activeInitial w (boundaryHitTime w h k)
 /-- The boundary vertex `x_k`, as a vertex of the directed graph of the map. -/
 def boundaryPresentVertex (w : ℕ → Fin 3) (h : BoundaryHitWitnesses w) (k : ℤ) :
     PresentVertex w := ⟨boundaryVertex w h k⟩
@@ -186,7 +180,6 @@ def kmswRightBoundaryEdge (w : ℕ → Fin 3) (i : ℕ) : ℕ :=
   act w (natSelect (fun m => ∀ j, j < m → R w m < R w j) i)
 /-- The root edge `λ_0 = (x_0,x_1)` of `M_{0,∞}`, as a dart at `x_0`. -/
 def futureMapRootDart : ℕ × Bool := (0, false)
-
 /-! ### Rotations: the counterclockwise order of darts around each vertex -/
 /-- The darts of a map with `k` edges: an edge with an end, false for west and true for east. -/
 abbrev StageDart (k : ℕ) := Fin k × Bool
@@ -194,27 +187,50 @@ abbrev StageDart (k : ℕ) := Fin k × Bool
 def stageEndpoint (s : State) (d : StageDart s.nextEdge) : ℕ :=
   if d.2 then s.east d.1.val else s.west d.1.val
 namespace StageRotation
+variable (k r : ℕ)
+/-- Old edge `e` has a number below `k + r`. -/
+theorem allocation._proof_4 (e : Fin k) : e.val < k + r := by sorry
+/-- New edge `e` gets a number below `k + r`. -/
+theorem allocation._proof_6 (e : Fin r) : k + e.val < k + r := by sorry
+/-- An edge with a number `k` or more is a new one. -/
+theorem allocation._proof_8 (d : StageDart (k + r)) (h : ¬ d.1.val < k) :
+    d.1.val - k < r := by sorry
+/-- Case distinction between old and new darts. -/
+abbrev allocation.match_1.{u_1} (motive : StageDart k ⊕ StageDart r → Sort u_1)
+    (x : StageDart k ⊕ StageDart r) (h_1 : ∀ e b, motive (.inl (e, b)))
+    (h_2 : ∀ e b, motive (.inr (e, b))) : motive x :=
+  Sum.casesOn (motive := fun x => motive x) x
+    (fun d => Prod.casesOn (motive := fun d : StageDart k => motive (.inl d)) d fun e b => h_1 e b)
+    fun d => Prod.casesOn (motive := fun d : StageDart r => motive (.inr d)) d fun e b => h_2 e b
+/-- Numbering a dart and then reading the number gives the dart back. -/
+theorem allocation._proof_11 : Function.LeftInverse (α := StageDart k ⊕ StageDart r)
+    (fun d : StageDart (k + r) => if h : d.1.val < k then Sum.inl (⟨d.1.val, h⟩, d.2)
+      else Sum.inr (⟨d.1.val - k, allocation._proof_8 k r d h⟩, d.2))
+    (fun x => allocation.match_1 k r (fun _ => StageDart (k + r)) x
+      (fun e b => (⟨e.val, allocation._proof_4 k r e⟩, b))
+      fun e b => (⟨k + e.val, allocation._proof_6 k r e⟩, b)) := by sorry
+/-- Reading a number and then numbering the dart gives the number back. -/
+theorem allocation._proof_13 : Function.RightInverse (α := StageDart k ⊕ StageDart r)
+    (fun d : StageDart (k + r) => if h : d.1.val < k then Sum.inl (⟨d.1.val, h⟩, d.2)
+      else Sum.inr (⟨d.1.val - k, allocation._proof_8 k r d h⟩, d.2))
+    (fun x => allocation.match_1 k r (fun _ => StageDart (k + r)) x
+      (fun e b => (⟨e.val, allocation._proof_4 k r e⟩, b))
+      fun e b => (⟨k + e.val, allocation._proof_6 k r e⟩, b)) := by sorry
 /-- Numbers the darts when `r` edges are added to `k` edges: new edge `j` becomes edge `k + j`. -/
-def allocation (k r : ℕ) : StageDart k ⊕ StageDart r ≃ StageDart (k + r) where
-  toFun
-    | .inl (e, b) => (⟨e.val, by omega⟩, b)
-    | .inr (e, b) => (⟨k + e.val, by omega⟩, b)
-  invFun d := if h : d.1.val < k then .inl (⟨d.1.val, h⟩, d.2)
-    else .inr (⟨d.1.val - k, by have := d.1.isLt; omega⟩, d.2)
-  left_inv := by
-    rintro (⟨e, b⟩ | ⟨e, b⟩)
-    · simp only [e.isLt, ↓reduceDIte]
-    · simp only [show ¬ k + e.val < k by omega, show k + e.val - k = e.val by omega, ↓reduceDIte]
-  right_inv := by
-    rintro ⟨e, b⟩; by_cases h : e.val < k
-    · simp only [h, ↓reduceDIte]
-    · simp only [h, show k + (e.val - k) = e.val by omega, ↓reduceDIte]
+def allocation : StageDart k ⊕ StageDart r ≃ StageDart (k + r) where
+  toFun x := allocation.match_1 k r (fun _ => StageDart (k + r)) x
+    (fun e b => (⟨e.val, allocation._proof_4 k r e⟩, b))
+    fun e b => (⟨k + e.val, allocation._proof_6 k r e⟩, b)
+  invFun d := if h : d.1.val < k then Sum.inl (⟨d.1.val, h⟩, d.2)
+    else Sum.inr (⟨d.1.val - k, allocation._proof_8 k r d h⟩, d.2)
+  left_inv := allocation._proof_11 k r
+  right_inv := allocation._proof_13 k r
 /-- Combines the cyclic orders `σ` of old darts and `τ` of new darts, inserting the new dart `x`
 just after `a` and `y` just before `b`. -/
 def pairSplice {D F : Type*} [DecidableEq D] [DecidableEq F] (σ : Equiv.Perm D) (τ : Equiv.Perm F)
     (a b : D) (x y : F) : Equiv.Perm (D ⊕ F) :=
   insertBefore (insertAfter (Equiv.sumCongr σ τ) (.inl a) (.inr x)) (.inl b) (.inr y)
-variable (k : ℕ) (σ : Equiv.Perm (StageDart k))
+variable (σ : Equiv.Perm (StageDart k))
 /-- The rotation after adding one edge with its west end just before dart `A` (a down step). -/
 def pendant (A : StageDart k) : Equiv.Perm (StageDart (k + 1)) :=
   (allocation k 1).permCongr
@@ -284,7 +300,6 @@ structure KMSWWindowPatchData where
   φ : ℕ → ℕ
   (A B YL YR XL XR : List ℕ)
 end DirectedDistances.KMSW
-
 /-! ## The whole-plane map `M_{-∞,∞}` (Remark 3.4) -/
 section
 set_option bootstrap.genMatcherCode false -- compiles `match` here exactly as in the Solution
@@ -304,7 +319,6 @@ def stageRot (w : ℕ → Fin 3) : (n : ℕ) → Equiv.Perm (StageDart (kmswStag
   | 0 => 1
   | n + 1 => StageRotation.step (kmswStage w n)
       (act_lt_nextEdge w (le_refl n)) (stageRotation_UL_bound w n) (stageRot w n) (w n)
-section
 variable (w : ℕ → Fin 3) (hfin : ∀ v, {e : ℕ | ∃ n, e < (kmswStage w n).nextEdge ∧
     ((kmswStage w n).west e = v ∨ (kmswStage w n).east e = v)}.Finite)
 include hfin in
@@ -320,7 +334,6 @@ theorem kmswInfRot_existsUnique : ∃! σ : Equiv.Perm (ℕ × Bool),
         (((stageRot w n).symm x).1.val, ((stageRot w n).symm x).2)) := by sorry
 /-- The rotation of the infinite map built by `w` (Remark 3.4): this permutation. -/
 def kmswInfRot : Equiv.Perm (ℕ × Bool) := (kmswInfRot_existsUnique w hfin).exists.choose
-end
 /-- Updates this record for one KMSW step `c` of both maps: a new edge of `F` is sent to the new
 edge of `G`, or to the next edge of `A` or `B` if `G` reuses that one. -/
 def KMSWWindowPatchData.step (G F : State) (c : Step)
@@ -331,9 +344,8 @@ def KMSWWindowPatchData.step (G F : State) (c : Step)
     | _ :: _ => d
     | [] => match d.B with
       | [] => { d with φ := alloc, XR := d.XR ++ [F.nextEdge] }
-      | q :: bs => { d with
-          φ := fun e => if e < F.nextEdge then d.φ e else q
-          B := bs, YR := d.YR ++ [F.nextEdge] }
+      | q :: bs => { d with φ := fun e => if e < F.nextEdge then d.φ e else q
+                            B := bs, YR := d.YR ++ [F.nextEdge] }
   | .up => { d with φ := alloc }
   | .left => match F.UL.dropLast.reverse with
     | _ :: _ => { d with φ := alloc }
@@ -353,10 +365,8 @@ def kmswWindowPatchVertexMap (w : ℕ → Fin 3) (s : ℕ) : ℕ → (ℕ → �
   | 0 => fun v => if v = 0 then (kmswStage w s).west (kmswStage w s).active
       else (kmswStage w s).east (kmswStage w s).active
   | j + 1 =>
-      let G := kmswStage w (s + j)
-      let F := kmswStage (fun i => w (s + i)) j
-      let d := kmswWindowPatchData w s j
-      let ψ := kmswWindowPatchVertexMap w s j
+      let G := kmswStage w (s + j); let F := kmswStage (fun i => w (s + i)) j
+      let d := kmswWindowPatchData w s j; let ψ := kmswWindowPatchVertexMap w s j
       let extend := fun z v => if v < F.nextVertex then ψ v else z
       match kmswCodeStep (w (s + j)) with
       | .down => match F.UR with
@@ -503,7 +513,6 @@ def wholePlaneDartVertex (d : WholePlaneDart W) : WholePlaneVertex W :=
   if d.2 then wholePlaneEdgeEast W d.1 else wholePlaneEdgeWest W d.1
 /-- The dart is at the initial vertex of a non-missing edge. -/
 def wholePlaneDartTail : WholePlaneDart W → Prop := fun d => ¬ d.2 ∧ wholePlaneEdgePresent W d.1
-
 /-! ## The future map `M_{0,∞}` (Definition 1.3) -/
 /-- `e` is the rightmost outgoing edge of `v`: going clockwise from `e` around `v`, the first
 non-missing edge is incoming. -/
@@ -550,7 +559,6 @@ def m0CutMissing (E : WholePlaneEdge W) : Prop :=
     ¬ wholePlaneEdgePresent W E
 /-- The dart is at the initial vertex of an edge that is not missing in `M_{0,∞}`. -/
 def m0CutTail (d : WholePlaneDart W) : Prop := wholePlaneDartTail W d ∧ ¬ m0CutMissing W H d.1
-section
 variable (S : WholePlaneEdge W → Prop)
 /-- One move that stays to the left of the cut `S`: along the face to the left of dart `d`, or
 across its edge if that edge is not in `S`. -/
@@ -581,7 +589,6 @@ def m0CutSDP (u v : WholePlaneVertex W) : ℕ∞ :=
 if there is none and `∞` if they are unbounded. -/
 def m0CutLDP (u v : WholePlaneVertex W) : WithBot ℕ∞ :=
   ⨆ n : ℕ, ⨆ (_ : m0CutReachableLength (m0CutDirectedStep W H S) n u v), ((n : ℕ∞) : WithBot ℕ∞)
-end
 /-- The paths that cut out `M_{0,∞}`: `betaR` is `β_0^R`, the rightmost path from the end of `λ_0`,
 and `betaL` is `β_0^L`, the leftmost path to the start of `λ_0`. -/
 structure M0CutData where
@@ -611,7 +618,6 @@ def sdp (D : M0CutData W H) : WholePlaneVertex W → WholePlaneVertex W → ℕ�
 def ldp (D : M0CutData W H) : WholePlaneVertex W → WholePlaneVertex W → WithBot ℕ∞ :=
   m0CutLDP W H D.seam
 end M0CutData
-section
 variable (h : BoundaryHitWitnesses (shiftedStream W 0))
   (hLL : ∀ k : ℤ, k ≤ 0 → wholePlaneEdgePresent W (wholePlaneEdgeι W 0
     (kmswLLCreatedEdge (shiftedStream W 0) (boundaryHitTime (shiftedStream W 0) h (k - 1)))))
@@ -621,7 +627,6 @@ says that the edges of `β_0^L` are not missing in `M_{-∞,∞}`. -/
 theorem m0CutData_nonempty : Nonempty (M0CutData W H) := by sorry
 /-- The two cutting paths of `M_{0,∞}` for the walk `W`. -/
 def m0CutData : M0CutData W H := Classical.choice (m0CutData_nonempty W H h hLL)
-end
 open scoped Classical in
 /-- The boundary edge of `M_{0,∞}` between `x_k` and `x_{k+1}`: a missing edge for `k ≤ -1`, `λ_0`
 for `k = 0`, and an edge of the lower-right boundary for `k ≥ 1`. -/
@@ -630,7 +635,6 @@ def boundaryOuterEdge (w : ℕ → Fin 3) (h : BoundaryHitWitnesses w) (k : ℤ)
   else if 1 ≤ k then kmswRightBoundaryEdge w k.toNat
   else 0
 end KMSW
-
 /-! ## The Busemann functions -/
 namespace PaperProofs
 open KMSW
@@ -672,7 +676,6 @@ def Section7.identifiedSDPBusemann (W : ℤ → Fin 3) : ℤ → ℤ := by
 end PaperProofs
 end DLQG1.Palomar.Model
 end
-
 /-! ## Local Skorokhod topology and stable processes (Theorem 1.6) -/
 namespace DLQG1.Palomar.Model.Probability
 open MeasureTheory Filter TopologicalSpace
@@ -741,8 +744,7 @@ theorem wholeLineJ1WindowPath_cadlag (m : ℕ) (f : WholeLineCadlag) :
       wholeLineJ1Cutoff m (wholeLineJ1WindowTime m u) * f.1 (wholeLineJ1WindowTime m u)) := by sorry
 /-- The path `f` multiplied by the cutoff, on `[-m-1,m+1]`, with time shifted to start at 0. -/
 def wholeLineJ1WindowPath (m : ℕ) (f : WholeLineCadlag) : CadlagWindow (2 * ((m : ℝ) + 1)) :=
-  ⟨fun u => wholeLineJ1Cutoff m (wholeLineJ1WindowTime m u) * f.1 (wholeLineJ1WindowTime m u),
-    wholeLineJ1WindowPath_cadlag m f⟩
+  ⟨_, wholeLineJ1WindowPath_cadlag m f⟩
 /-- The J1 distance between the cut-off paths `f` and `g` on `[-m-1,m+1]`. -/
 def wholeLineJ1WindowDistance (m : ℕ) (f g : WholeLineCadlag) : ℝ :=
   j1WindowDist (by positivity : 0 < 2 * ((m : ℝ) + 1))
@@ -806,13 +808,11 @@ theorem floorStep_isCadlag (X : ℤ → ℝ) (a b : ℝ) (hb : 0 < b) :
 /-- The rescaled path of Theorem 1.6 for longest paths: `t ↦ k ^ (-3/2) X(⌊kt⌋)`, `k = n + 1`. -/
 def ldpScalingPath (X : ℤ → ℤ) (n : ℕ) : WholeLineCadlag :=
   ⟨fun t => ((n + 1 : ℕ) : ℝ) ^ (-3 / 2 : ℝ) * (X ⌊((n + 1 : ℕ) : ℝ) * t⌋ : ℝ),
-    floorStep_isCadlag (fun j => (X j : ℝ)) (((n + 1 : ℕ) : ℝ) ^ (-3 / 2 : ℝ))
-      ((n + 1 : ℕ) : ℝ) (by positivity)⟩
+    floorStep_isCadlag (fun j => (X j : ℝ)) _ _ (by positivity)⟩
 /-- The rescaled path of Theorem 1.6 for shortest paths: `t ↦ k ^ (-3/4) X(⌊kt⌋)`, `k = n + 1`. -/
 def sdpScalingPath (X : ℤ → ℤ) (n : ℕ) : WholeLineCadlag :=
   ⟨fun t => ((n + 1 : ℕ) : ℝ) ^ (-3 / 4 : ℝ) * (X ⌊((n + 1 : ℕ) : ℝ) * t⌋ : ℝ),
-    floorStep_isCadlag (fun j => (X j : ℝ)) (((n + 1 : ℕ) : ℝ) ^ (-3 / 4 : ℝ))
-      ((n + 1 : ℕ) : ℝ) (by positivity)⟩
+    floorStep_isCadlag (fun j => (X j : ℝ)) _ _ (by positivity)⟩
 end DLQG1.Palomar.Model.Probability
 
 namespace DLQG1.Palomar.Model.PaperProofs.Section1
@@ -862,7 +862,6 @@ def identifiedSDPScalingLaw (n : ℕ) : ProbabilityMeasure WholeLineCadlag :=
   ⟨wholePlaneIIDCodeMeasure.map (identifiedSDPScalingPath n),
     (isProbabilityMeasure_map_iff (aemeasurable_identifiedSDPScalingPath n)).2 inferInstance⟩
 end DLQG1.Palomar.Model.PaperProofs.Section1
-
 /-! ## The four theorems -/
 namespace DLQG1.Palomar
 open MeasureTheory ProbabilityTheory Filter Asymptotics Topology

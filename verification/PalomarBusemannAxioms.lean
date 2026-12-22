@@ -11,6 +11,13 @@ import Solution
 #print axioms DLQG1.Palomar.thm_1_8
 #print axioms DirectedDistances.KMSW.kmswCodeStep._proof_1
 #print axioms DirectedDistances.KMSW.act_lt_nextEdge
+#print axioms DirectedDistances.KMSW.boundaryHitTime._proof_2
+#print axioms DirectedDistances.KMSW.boundaryHitTime._proof_4
+#print axioms DirectedDistances.KMSW.StageRotation.allocation._proof_4
+#print axioms DirectedDistances.KMSW.StageRotation.allocation._proof_6
+#print axioms DirectedDistances.KMSW.StageRotation.allocation._proof_8
+#print axioms DirectedDistances.KMSW.StageRotation.allocation._proof_11
+#print axioms DirectedDistances.KMSW.StageRotation.allocation._proof_13
 #print axioms DirectedDistances.KMSW.StageRotation.step._proof_5
 #print axioms DirectedDistances.KMSW.StageRotation.step._proof_6
 #print axioms DirectedDistances.KMSW.StageRotation.step._proof_7
@@ -43,10 +50,3 @@ import Solution
 #print axioms DLQG1.Palomar.Model.Probability.floorStep_isCadlag
 #print axioms DLQG1.Palomar.Model.PaperProofs.Section1.aemeasurable_identifiedLDPScalingPath
 #print axioms DLQG1.Palomar.Model.PaperProofs.Section1.aemeasurable_identifiedSDPScalingPath
-#print axioms DirectedDistances.KMSW.boundaryHitTime._proof_2
-#print axioms DirectedDistances.KMSW.boundaryHitTime._proof_4
-#print axioms DirectedDistances.KMSW.StageRotation.allocation._proof_4
-#print axioms DirectedDistances.KMSW.StageRotation.allocation._proof_6
-#print axioms DirectedDistances.KMSW.StageRotation.allocation._proof_8
-#print axioms DirectedDistances.KMSW.StageRotation.allocation._proof_11
-#print axioms DirectedDistances.KMSW.StageRotation.allocation._proof_13

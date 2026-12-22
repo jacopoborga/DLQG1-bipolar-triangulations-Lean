@@ -1,5 +1,7 @@
 name: Comparator official preflight
 
+# One run checks one Palomar entry on the commit it is started from:
+# the official preflight, and Palomar's display of the Challenge page.
 on:
   workflow_dispatch:
     inputs:
@@ -38,3 +40,51 @@ jobs:
         "formalization_metadata_path":"${{ fromJSON('{"comparator.json":"formalization.yaml",
         "palomar/finite-maps/comparator.json":"palomar/finite-maps/formalization.yaml"}')[inputs.configuration] }}",
         "authorization_relationship":"I am a responsible author or maintainer"}
+
+  # The display job needs the entry's file names, the hash of its Challenge
+  # and a request identifier of 32 hexadecimal characters.
+  entry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      challenge: ${{ steps.entry.outputs.challenge }}
+      solution: ${{ steps.entry.outputs.solution }}
+      sha256: ${{ steps.entry.outputs.sha256 }}
+      render_id: ${{ steps.entry.outputs.render_id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: entry
+        shell: bash
+        env:
+          CONFIGURATION: ${{ inputs.configuration }}
+        run: |
+          set -Eeuo pipefail
+          python3 - >> "$GITHUB_OUTPUT" <<'PYTHON'
+          import hashlib, json, os, pathlib
+          config = json.loads(pathlib.Path(os.environ["CONFIGURATION"]).read_text())
+          challenge = config["challenge_module"].replace(".", "/") + ".lean"
+          solution = config["solution_module"].replace(".", "/") + ".lean"
+          run = "-".join(os.environ[k] for k in ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "CONFIGURATION"))
+          print("challenge=" + challenge)
+          print("solution=" + solution)
+          print("sha256=" + hashlib.sha256(pathlib.Path(challenge).read_bytes()).hexdigest())
+          print("render_id=" + hashlib.sha256(run.encode()).hexdigest()[:32])
+          PYTHON
+
+  display:
+    needs: entry
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/render-challenge.yml@44e9b92236abf993fa0e97c7d01046bd661a8d61
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 44e9b92236abf993fa0e97c7d01046bd661a8d61
+      request_id: ${{ needs.entry.outputs.render_id }}
+      execution_profile: palomar-standard-v1
+      challenge_sha256: ${{ needs.entry.outputs.sha256 }}
+      challenge_path: ${{ needs.entry.outputs.challenge }}
+      solution_path: ${{ needs.entry.outputs.solution }}
+      comparator_config_path: ${{ inputs.configuration }}
+      lakefile_path: lakefile.toml
+      lean_toolchain_path: lean-toolchain

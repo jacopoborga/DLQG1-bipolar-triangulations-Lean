@@ -74,16 +74,16 @@ def check_challenge_text(text,names):
 def check_challenge_config(path,spec,config):
  if not REQUIRED_COMPARATOR_KEYS<=set(config) or not set(config)<=COMPARATOR_KEYS:raise ValueError('Unsupported comparator configuration keys')
  if (config['challenge_module'],config['solution_module'])!=(path[:-5],ENTRIES[path][0][:-5]):raise ValueError('Challenge/Solution module mismatch')
- compared=spec['theorems']+spec['supporting']+spec['typing_facts']
+ # Palomar displays every compared declaration, so each one must be written out in the Challenge.
+ compared=spec['theorems']+spec['supporting']
  if len(compared)!=len(set(compared)) or config['theorem_names']!=compared or config.get('definition_names',[])!=[]:raise ValueError('Challenge/config declaration mismatch')
- if any(not re.fullmatch(r'DirectedDistances\.[\w.]+\._proof_[0-9]+',n) for n in spec['typing_facts']):raise ValueError('Unsupported typing fact')
  if set(config['permitted_axioms'])!={'propext','Quot.sound','Classical.choice'} or config.get('enable_nanoda') is not True:raise ValueError('Comparator axiom/kernel policy mismatch')
 def allowed_entry_import(rel,m):
  if AUDIT_IMPORTS.get(rel)==m:return True
  return m.startswith('Palomar.Support.') and (rel=='Solution.lean' or rel.startswith('Palomar/Support/'))
 def load_challenges():
  data=json.loads((ROOT/'verification/expected-challenge-holes.json').read_text())
- if data['schema_version']!=2 or set(data['challenges'])!=set(ENTRIES):raise ValueError('Challenge allowlist mismatch')
+ if data['schema_version']!=3 or set(data['challenges'])!=set(ENTRIES):raise ValueError('Challenge allowlist mismatch')
  for path,spec in data['challenges'].items():
   file=ROOT/path;text=file.read_text();solution,config,metadata,_=ENTRIES[path]
   if sha(file)!=spec['sha256']:raise ValueError('Changed approved challenge: '+path)
@@ -146,7 +146,7 @@ def check():
   names=re.findall(r'^#print axioms (\S+)',(ROOT/'verification'/(filename+'.lean')).read_text(),re.M)
   if names!=exp['probes'][label]:raise ValueError('Probe source changed: '+label)
  for path,spec in challenges.items():
-  if exp['probes'][ENTRIES[path][3]]!=spec['theorems']+spec['supporting']+spec['typing_facts']:raise ValueError('Challenge/solution audit-set mismatch: '+path)
+  if exp['probes'][ENTRIES[path][3]]!=spec['theorems']+spec['supporting']:raise ValueError('Challenge/solution audit-set mismatch: '+path)
  print(json.dumps({'status':'PASS','files':len(files),'lean_files':len(lean),'project_modules_reachable':len(seen),'paper_entries':90,'paper_exports':len(exp['paper_exports']),'semantic_roots':len(imports((ROOT/'DirectedDistances/DeliveryVerificationRoot.lean').read_text())),'challenge_files':len(challenges),'deliberate_compared_holes':sum(len(s['theorems']+s['supporting']) for s in challenges.values())}))
 def main():
  p=argparse.ArgumentParser();p.add_argument('--axioms',choices=list(PROBE_SOURCES));p.add_argument('--log');a=p.parse_args()

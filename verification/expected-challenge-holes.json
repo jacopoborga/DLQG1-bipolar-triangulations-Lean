@@ -1,9 +1,9 @@
 {
- "schema_version": 2,
- "note": "theorems: the compared theorems of the paper. supporting: other facts left as sorry in the Challenge. typing_facts: compiler-generated facts that the Challenge proves itself and Comparator compares by statement.",
+ "schema_version": 3,
+ "note": "theorems: the compared theorems of the paper. supporting: the other facts left as sorry in the Challenge. Comparator compares both, and Palomar displays both.",
  "challenges": {
   "Challenge.lean": {
-   "sha256": "fbe753bbc953818b649fb3ec0a60ebf608d1eb7135be9ed0ae3a865f92428122",
+   "sha256": "761f94c7ef3829c5c6e0d36a233a406c847ae994a124d3e82981c6bc6d56718f",
    "theorems": [
     "DLQG1.Palomar.thm_1_4",
     "DLQG1.Palomar.thm_1_6",
@@ -13,6 +13,13 @@
    "supporting": [
     "DirectedDistances.KMSW.kmswCodeStep._proof_1",
     "DirectedDistances.KMSW.act_lt_nextEdge",
+    "DirectedDistances.KMSW.boundaryHitTime._proof_2",
+    "DirectedDistances.KMSW.boundaryHitTime._proof_4",
+    "DirectedDistances.KMSW.StageRotation.allocation._proof_4",
+    "DirectedDistances.KMSW.StageRotation.allocation._proof_6",
+    "DirectedDistances.KMSW.StageRotation.allocation._proof_8",
+    "DirectedDistances.KMSW.StageRotation.allocation._proof_11",
+    "DirectedDistances.KMSW.StageRotation.allocation._proof_13",
     "DirectedDistances.KMSW.StageRotation.step._proof_5",
     "DirectedDistances.KMSW.StageRotation.step._proof_6",
     "DirectedDistances.KMSW.StageRotation.step._proof_7",
@@ -45,39 +52,28 @@
     "DLQG1.Palomar.Model.Probability.floorStep_isCadlag",
     "DLQG1.Palomar.Model.PaperProofs.Section1.aemeasurable_identifiedLDPScalingPath",
     "DLQG1.Palomar.Model.PaperProofs.Section1.aemeasurable_identifiedSDPScalingPath"
-   ],
-   "typing_facts": [
-    "DirectedDistances.KMSW.boundaryHitTime._proof_2",
-    "DirectedDistances.KMSW.boundaryHitTime._proof_4",
-    "DirectedDistances.KMSW.StageRotation.allocation._proof_4",
-    "DirectedDistances.KMSW.StageRotation.allocation._proof_6",
-    "DirectedDistances.KMSW.StageRotation.allocation._proof_8",
-    "DirectedDistances.KMSW.StageRotation.allocation._proof_11",
-    "DirectedDistances.KMSW.StageRotation.allocation._proof_13"
    ]
   },
   "ChallengeFinite.lean": {
-   "sha256": "99f285b862def0098af40e2bef03e149ae541de13cdcdc4d7d836d0a75a473dc",
+   "sha256": "b5a5e95cb5d13e7f87efc505a8bd72438e3c63614af8738f2ff7fd22fe800b5b",
    "theorems": [
     "DLQG1.Palomar.thm_1_11",
     "DLQG1.Palomar.thm_1_12",
     "DLQG1.Palomar.thm_1_13"
    ],
    "supporting": [
-    "DirectedDistances.PlanarMap.KMSWMapRep.isoSetoid._proof_1",
-    "DirectedDistances.PlanarMap.sourceSinkPathLengthsBase_nonempty",
-    "DirectedDistances.KMSW.kmswCodeStep._proof_1",
-    "DirectedDistances.RandomWalk.instIsProbabilityMeasureFinOfNatNatUniformCodeMeasure",
-    "DirectedDistances.RandomWalk.iidCodeMeasure._proof_4"
-   ],
-   "typing_facts": [
     "DirectedDistances.PlanarMap.SimpleDirectedDartPath._proof_2",
     "DirectedDistances.PlanarMap.SimpleDirectedDartPath._proof_4",
     "DirectedDistances.PlanarMap.SimpleDirectedDartPath._proof_6",
     "DirectedDistances.PlanarMap.SimpleDirectedDartPath._proof_8",
+    "DirectedDistances.PlanarMap.KMSWMapRep.isoSetoid._proof_1",
+    "DirectedDistances.PlanarMap.sourceSinkPathLengthsBase_nonempty",
+    "DirectedDistances.PaperProofs.Section7.rightBoundaryVertex._proof_2",
+    "DirectedDistances.KMSW.kmswCodeStep._proof_1",
+    "DirectedDistances.RandomWalk.instIsProbabilityMeasureFinOfNatNatUniformCodeMeasure",
+    "DirectedDistances.RandomWalk.iidCodeMeasure._proof_4",
     "DirectedDistances.KMSW.boundaryHitTime._proof_2",
-    "DirectedDistances.KMSW.boundaryHitTime._proof_4",
-    "DirectedDistances.PaperProofs.Section7.rightBoundaryVertex._proof_2"
+    "DirectedDistances.KMSW.boundaryHitTime._proof_4"
    ]
   }
  }

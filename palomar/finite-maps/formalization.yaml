@@ -73,8 +73,8 @@
         "compared_declaration": "DLQG1.Palomar.thm_1_13"
       }
     ],
-    "known_gaps": "None in the Solution or the library. The 8 placeholders in ChallengeFinite.lean are the statements to be compared, and are not counted as missing proofs.",
-    "challenge_sorry_count": 8
+    "known_gaps": "None in the Solution or the library. The 15 placeholders in ChallengeFinite.lean are the statements to be compared, and are not counted as missing proofs.",
+    "challenge_sorry_count": 15
   },
   "automation": {
     "methods": [
@@ -163,18 +163,18 @@
       }
     ],
     "supporting_declarations": [
-      "DirectedDistances.PlanarMap.KMSWMapRep.isoSetoid._proof_1",
-      "DirectedDistances.PlanarMap.sourceSinkPathLengthsBase_nonempty",
-      "DirectedDistances.KMSW.kmswCodeStep._proof_1",
-      "DirectedDistances.RandomWalk.instIsProbabilityMeasureFinOfNatNatUniformCodeMeasure",
-      "DirectedDistances.RandomWalk.iidCodeMeasure._proof_4",
       "DirectedDistances.PlanarMap.SimpleDirectedDartPath._proof_2",
       "DirectedDistances.PlanarMap.SimpleDirectedDartPath._proof_4",
       "DirectedDistances.PlanarMap.SimpleDirectedDartPath._proof_6",
       "DirectedDistances.PlanarMap.SimpleDirectedDartPath._proof_8",
+      "DirectedDistances.PlanarMap.KMSWMapRep.isoSetoid._proof_1",
+      "DirectedDistances.PlanarMap.sourceSinkPathLengthsBase_nonempty",
+      "DirectedDistances.PaperProofs.Section7.rightBoundaryVertex._proof_2",
+      "DirectedDistances.KMSW.kmswCodeStep._proof_1",
+      "DirectedDistances.RandomWalk.instIsProbabilityMeasureFinOfNatNatUniformCodeMeasure",
+      "DirectedDistances.RandomWalk.iidCodeMeasure._proof_4",
       "DirectedDistances.KMSW.boundaryHitTime._proof_2",
-      "DirectedDistances.KMSW.boundaryHitTime._proof_4",
-      "DirectedDistances.PaperProofs.Section7.rightBoundaryVertex._proof_2"
+      "DirectedDistances.KMSW.boundaryHitTime._proof_4"
     ],
     "catalogue": "CORRESPONDENCE.json",
     "plain_language_accounts": "Module documentation and docstrings of ChallengeFinite.lean; README.md, section \"Palomar entries\""

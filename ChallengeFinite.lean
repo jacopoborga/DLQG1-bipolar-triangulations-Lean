@@ -188,6 +188,22 @@ def dartTailVertex (M : DirectedMapWithMissing D) (d : D) : MapVertex M :=
 def dartHeadVertex (M : DirectedMapWithMissing D) (d : D) : MapVertex M :=
   Quotient.mk (Equiv.Perm.SameCycle.setoid M.toCombinatorialMap.rot)
     (M.toCombinatorialMap.edgeInv d)
+section
+variable (M : DirectedMapWithMissing D) (n : ℕ) (darts : List D) (vertices : List (MapVertex M))
+/-- A path with `n` darts and `n + 1` vertices has a vertex number 0. -/
+theorem SimpleDirectedDartPath._proof_2 (hd : darts.length = n)
+    (hv : vertices.length = n + 1) : 0 < vertices.length := by sorry
+/-- A path with `n + 1` vertices has a vertex number `n`, counted from 0. -/
+theorem SimpleDirectedDartPath._proof_4 (M : DirectedMapWithMissing D) (n : ℕ) (_ : List D)
+    (vertices : List (MapVertex M)) (hv : vertices.length = n + 1) :
+    n < vertices.length := by sorry
+/-- The `i`-th dart of the path starts at a vertex that exists, number `i`. -/
+theorem SimpleDirectedDartPath._proof_6 (hd : darts.length = n) (hv : vertices.length = n + 1)
+    (i : Fin darts.length) : i.val < vertices.length := by sorry
+/-- The `i`-th dart of the path ends at a vertex that exists, number `i + 1`. -/
+theorem SimpleDirectedDartPath._proof_8 (hd : darts.length = n) (hv : vertices.length = n + 1)
+    (i : Fin darts.length) : i.val + 1 < vertices.length := by sorry
+end
 /-- A directed path with `n` edges from `s` to `t` that visits no vertex twice, given by its
 successive darts and vertices. -/
 structure SimpleDirectedDartPath (M : DirectedMapWithMissing D)
@@ -197,12 +213,16 @@ structure SimpleDirectedDartPath (M : DirectedMapWithMissing D)
   darts_length : darts.length = n
   vertices_length : vertices.length = n + 1
   vertices_nodup : vertices.Nodup
-  start_vertex : vertices.get ⟨0, by omega⟩ = s
-  end_vertex : vertices.get ⟨n, by omega⟩ = t
+  start_vertex : vertices.get ⟨0, SimpleDirectedDartPath._proof_2 M n darts vertices
+    darts_length vertices_length⟩ = s
+  end_vertex : vertices.get ⟨n, SimpleDirectedDartPath._proof_4 M n darts vertices
+    vertices_length⟩ = t
   edge_step : ∀ i : Fin darts.length,
     ¬ M.missing (darts.get i) ∧ M.tail (darts.get i) ∧
-      vertices.get ⟨i.val, by omega⟩ = dartTailVertex M (darts.get i) ∧
-      vertices.get ⟨i.val + 1, by omega⟩ = dartHeadVertex M (darts.get i)
+      vertices.get ⟨i.val, SimpleDirectedDartPath._proof_6 M n darts vertices
+        darts_length vertices_length i⟩ = dartTailVertex M (darts.get i) ∧
+      vertices.get ⟨i.val + 1, SimpleDirectedDartPath._proof_8 M n darts vertices
+        darts_length vertices_length i⟩ = dartHeadVertex M (darts.get i)
 /-- A bipolar-oriented triangulation with `ℓ` left and `r` right boundary edges (Definitions 1.1 and
 1.9): a planar map without missing edges, with an acyclic orientation, exactly one source and one
 sink, and inner faces of degree three. The left and right boundaries are directed paths from the
@@ -356,14 +376,16 @@ instance presentDartQuiver {D : Type*} [Fintype D] [DecidableEq D]
 def presentDartSDP {D : Type*} [Fintype D]
     [DecidableEq D] (M : DirectedMapWithMissing D) (v w : MapVertex M) : ℕ∞ := by
   exact DirectedDistances.sdp v w
-/-- The `i`-th vertex on the right boundary of a marked triangulation, counted from 0 at the source.
--/
+/-- The right boundary of a marked triangulation with right boundary length `r` has a vertex number
+`i` for every `i ≤ r`, counted from 0. -/
+theorem rightBoundaryVertex._proof_2 {r : ℕ} (q : RightVertexMarkedBoltzmannSpace r)
+    (i : Fin (r + 1)) : i.val < q.1.2.2.out.B.rightPath.vertices.length := by sorry
+/-- The `i`-th vertex on the right boundary of a marked triangulation, counted from 0 at the
+source. -/
 def rightBoundaryVertex {r : ℕ}
     (q : RightVertexMarkedBoltzmannSpace r) (i : Fin (r + 1)) :
     MapVertex q.1.2.2.out.B.map :=
-  q.1.2.2.out.B.rightPath.vertices.get ⟨i.val, by
-    rw [q.1.2.2.out.B.rightPath.vertices_length]
-    omega⟩
+  q.1.2.2.out.B.rightPath.vertices.get ⟨i.val, rightBoundaryVertex._proof_2 q i⟩
 end DirectedDistances.PaperProofs.Section7
 
 /-! ## Cells of the UIBOT (Theorems 1.12 and 1.13)
@@ -569,6 +591,17 @@ for all k ≤ -1. This holds almost surely. -/
 structure BoundaryHitWitnesses (w : ℕ → Fin 3) : Prop where
   rightHit : ∀ k : ℤ, 1 ≤ k → ∃ n, R w n = -k
   leftHit : ∀ k : ℤ, k ≤ -1 → ∃ n, L w n = k
+/-- A positive integer `k` is at least 1, so `R` hits `-k`. -/
+theorem boundaryHitTime._proof_2 (k : ℤ) (hk : 0 < k) : 1 ≤ k := by sorry
+/-- An integer `k` that is neither 0 nor positive is at most `-1`, so `L` hits `k`. -/
+theorem boundaryHitTime._proof_4 (k : ℤ) (hk0 : ¬ k = 0) (hk : ¬ 0 < k) : k ≤ -1 := by sorry
+/-- For `k ≥ 1` there is a time when `R = -k`. -/
+theorem boundaryHitTime._proof_5 (w : ℕ → Fin 3) (h : BoundaryHitWitnesses w) (k : ℤ)
+    (hk : 0 < k) : ∃ n, R w n = -k := h.rightHit k (boundaryHitTime._proof_2 k hk)
+/-- For `k ≤ -1` there is a time when `L = k`. -/
+theorem boundaryHitTime._proof_6 (w : ℕ → Fin 3) (h : BoundaryHitWitnesses w) (k : ℤ)
+    (hk0 : ¬ k = 0) (hk : ¬ 0 < k) : ∃ n, L w n = k :=
+  h.leftHit k (boundaryHitTime._proof_4 k hk0 hk)
 /-- The time τ_k when x_k is first the initial vertex of the active edge: 0 for k = 0, the first
 time R = -k for k ≥ 1, and the first time L = k for k ≤ -1. -/
 def boundaryHitTime (w : ℕ → Fin 3)
@@ -577,8 +610,8 @@ def boundaryHitTime (w : ℕ → Fin 3)
   by_cases hk0 : k = 0
   · exact 0
   · by_cases hkpos : 0 < k
-    · exact Nat.find (h.rightHit k (by omega))
-    · exact Nat.find (h.leftHit k (by omega))
+    · exact Nat.find (boundaryHitTime._proof_5 w h k hkpos)
+    · exact Nat.find (boundaryHitTime._proof_6 w h k hk0 hkpos)
 /-- The boundary vertex x_k of M_{0,∞}, numbered from west to east with λ_0 = (x_0,x_1). For k other
 than 0 and 1 it is the initial vertex of the active edge at time τ_k. -/
 def boundaryVertex (w : ℕ → Fin 3)

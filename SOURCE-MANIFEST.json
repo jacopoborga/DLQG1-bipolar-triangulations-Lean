@@ -1,10 +1,10 @@
 {
   "format_version": 1,
-  "scope": "Accepted 90-entry public formalization bound to arXiv:2510.26123v2, with two Palomar Comparator configurations: Theorems 1.4, 1.6, 1.7 and 1.8 (comparator.json), and Theorems 1.11, 1.12 and 1.13 (palomar/finite-maps/comparator.json), each with its own metadata file. The two Challenge files contain 46 deliberate theorem holes; production and Solution files contain none. No manuscript, supplementary collection, private history or campaign records.",
+  "scope": "Accepted 90-entry public formalization bound to arXiv:2510.26123v2, with two Palomar Comparator configurations: Theorems 1.4, 1.6, 1.7 and 1.8 (comparator.json), and Theorems 1.11, 1.12 and 1.13 (palomar/finite-maps/comparator.json), each with its own metadata file. The two Challenge files contain 60 deliberate theorem holes; production and Solution files contain none. No manuscript, supplementary collection, private history or campaign records.",
   "files": {
     ".github/workflows/comparator.yml": {
-      "bytes": 1448,
-      "sha256": "957b6f6f16e138a29c8b028b14c22e3c7fbbc2087604bac6c7a24b9ec2e6d384"
+      "bytes": 3714,
+      "sha256": "e3ae615e515ca55f4770498a7fcb589f98536368ec217404a4534c949d831695"
     },
     ".github/workflows/lean.yml": {
       "bytes": 4119,
@@ -27,12 +27,12 @@
       "sha256": "0067f3f4f67c47789ddd5e0f4c01e0b179bc8576da5755dc7bcf8c3d352857a0"
     },
     "Challenge.lean": {
-      "bytes": 65569,
-      "sha256": "fbe753bbc953818b649fb3ec0a60ebf608d1eb7135be9ed0ae3a865f92428122"
+      "bytes": 67844,
+      "sha256": "761f94c7ef3829c5c6e0d36a233a406c847ae994a124d3e82981c6bc6d56718f"
     },
     "ChallengeFinite.lean": {
-      "bytes": 32762,
-      "sha256": "99f285b862def0098af40e2bef03e149ae541de13cdcdc4d7d836d0a75a473dc"
+      "bytes": 35264,
+      "sha256": "b5a5e95cb5d13e7f87efc505a8bd72438e3c63614af8738f2ff7fd22fe800b5b"
     },
     "DirectedDistances.lean": {
       "bytes": 64,
@@ -11160,19 +11160,19 @@
     },
     "comparator.json": {
       "bytes": 2833,
-      "sha256": "933b4b204c93fec4af3f363ee9b91162d8fac6f3ea871d0af27a184941a6a842"
+      "sha256": "329b422b039ff0c44c6b5ea808424b444dfbe13b311a0fa13865186760cc2b42"
     },
     "docs/ERRATA-AND-DEVIATIONS.md": {
       "bytes": 8301,
       "sha256": "6542f93cdfb478849401478b2f947aee64e33ab996563963441eceafe8e6bed4"
     },
     "docs/PALOMAR-PREPARATION.md": {
-      "bytes": 3903,
-      "sha256": "f7831cac4b32eb6f91a52901de20af69e1411f13e24b6af1344d3f51e47c9134"
+      "bytes": 4601,
+      "sha256": "ded636dace12fc423ec809c5a7823885a1a42826e74b991022da1107b3ef56bc"
     },
     "formalization.yaml": {
       "bytes": 12583,
-      "sha256": "bf00cdc98d47c78a6406891a5c64905793481d6fd56949e1b093394fd443cf2b"
+      "sha256": "7e19205c735dfb16235a502d21759a61c830d8e4d85191bc9b1c56f704aa9620"
     },
     "lake-manifest.json": {
       "bytes": 3159,
@@ -11188,15 +11188,15 @@
     },
     "palomar/finite-maps/comparator.json": {
       "bytes": 1098,
-      "sha256": "4878a8c3e7257529e1816929bff855e8de13595cccbaf548f36215bcbe4464b6"
+      "sha256": "ab3153038868ed6e133d6cf4585ce6f4f6bc8fa468424ec2aa011b976d6abcd7"
     },
     "palomar/finite-maps/formalization.yaml": {
-      "bytes": 10077,
-      "sha256": "64cd1af48173e7ce82674e86e19d8eead34ca97a672a12df56ca46f5d7324000"
+      "bytes": 10079,
+      "sha256": "eccb26b2cef481994c42ce78b4a25d06f363e612ae04574b90ec6bd751b80191"
     },
     "scripts/check_release.py": {
-      "bytes": 12408,
-      "sha256": "11603393bcb74763d61a1669caefa7cc37dfb21348828f10328c1972ffb92cf0"
+      "bytes": 12317,
+      "sha256": "a99ae14bb0c11fd7eb55fcd992577dd4a2cdc3244b7d471fe18d5b8b7b29d92c"
     },
     "scripts/lean_syntax.py": {
       "bytes": 1801,
@@ -11228,11 +11228,11 @@
     },
     "verification/PalomarBusemannAxioms.lean": {
       "bytes": 3112,
-      "sha256": "da9353cc8d5c76179e13f58612091606bf0fd831266b21169abb4b585b0a57e0"
+      "sha256": "ed8f2aaa563c70f3d21fb9880c2f044f3cd95011bcc4218c9290eedb258e96b8"
     },
     "verification/PalomarFiniteAxioms.lean": {
       "bytes": 1161,
-      "sha256": "175cffeb6856896b65bf5c97647f6e044658349ac2c2b7faa65ff671260a7475"
+      "sha256": "793e82c0a5ffe4c2817438ec64de5e6f78daea5ab08a74bac9934ddb0f71b9e8"
     },
     "verification/Providers.lean": {
       "bytes": 14385,
@@ -11259,12 +11259,12 @@
       "sha256": "da4047d9a5977ba33b1c2cd7a62236429a707686d25a2929ec7b6f631b0e33cf"
     },
     "verification/expected-challenge-holes.json": {
-      "bytes": 4140,
-      "sha256": "3d783b2a698367a5c3cc9b6d80a303c5e3702049a8a5267d2f81456dc87e9e9d"
+      "bytes": 4035,
+      "sha256": "061b933476209abe4b548abc629a92837ac1ede2e63f41bcd62b5aba4a5d5354"
     },
     "verification/expected-exports.json": {
       "bytes": 28129,
-      "sha256": "b9a4cd8d79d1d15ac2ba8e9e725660361aa33e90c09ec56fa4149d5fc70b7c06"
+      "sha256": "cf1c9dc10fb141dcef1ddfcf388ff13fb0f6e4e0f40179d8a5286a77eeb7e2dd"
     },
     "verification/test_challenge_holes.py": {
       "bytes": 5106,
@@ -11281,7 +11281,7 @@
     "lake-manifest.json": "7b6d6252133a570419651f67cdc3608ed13a26aa6a9e24b18fd94aab51a83a57"
   },
   "file_list_sha256": "098524e9f15cce66d7a90079ae9ba5aea44096166964c905053d617615f0c4c0",
-  "content_tree_sha256": "37aef1269ccaee624a010471b743fe504fb71dba0985cd31f63ad94f7f1c1bc1",
+  "content_tree_sha256": "b92e9229c8b7d6e99afdaff2505271db6cc346430df9b2845bced871ead18844",
   "base_release_commit": "e1cfdce8ee7882a728df85747040e6969544fcb8",
   "publication_authorized": true,
   "preparation_only": true,
