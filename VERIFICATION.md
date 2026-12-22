@@ -1,6 +1,6 @@
 # Release verification
 
-**Technical checks: PASS. Final author review is complete and publication is approved.** Source-domain bindings and rendering conventions are documented in [the deviations record](docs/ERRATA-AND-DEVIATIONS.md).
+**The v0.1.0 core technical checks passed, and the author approved that reviewed archive.** This evidence is bound to that snapshot. For the later Palomar integration, all ten configurations passed the local sandboxed Comparator with NanoDa, Lean’s kernel and axiom probes; nine also passed Palomar’s official mechanical workflow, each at the earlier commit listed in [the official receipts](verification/PALOMAR-OFFICIAL-RESULTS.json). The compared declarations and proofs are unchanged since those runs. A mechanical report is bound to its exact commit, so any later commit needs its own run. See also [the local results](verification/PALOMAR-CURRENT-RESULTS.json), as of 12 November 2026. Source-domain bindings and rendering conventions are documented in [the deviations record](docs/ERRATA-AND-DEVIATIONS.md).
 
 ## Isolation and evidence reuse
 
