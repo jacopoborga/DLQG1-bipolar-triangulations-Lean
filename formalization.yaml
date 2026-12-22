@@ -511,7 +511,7 @@
     "reviewers": [
       "Independent coding-agent reviewers"
     ],
-    "notes": "The v0.1.0 release has source and proof reviews by separate coding agents, proved bindings to the paper's standing domains, and the author's approval for publication. Each of the ten Comparator configurations passed a sandboxed local Comparator run with NanoDa, Lean's kernel and axiom probes. Separate source-fidelity reviews of the Appendix lemmas and the theorem entries found no blocker. Nine configurations also passed Palomar's official mechanical workflow at the earlier commits listed in verification/PALOMAR-OFFICIAL-RESULTS.json; Proposition 5.16 has the local run only. The compared declarations and proofs are unchanged since those runs. In December 2026 the 90 numbered statements were matched by SHA256 to the arXiv v2 source. There has been no external human peer review."
+    "notes": "The v0.1.0 release has source and proof reviews by separate coding agents, proved bindings to the paper's standing domains, and the author's approval for publication. Each of the ten Comparator configurations passed a sandboxed local Comparator run with NanoDa, Lean's kernel and axiom probes. Separate source-fidelity reviews of the Appendix lemmas and the theorem entries found no blocker. Nine configurations have recorded passes of Palomar's official mechanical workflow at the commits listed in verification/PALOMAR-OFFICIAL-RESULTS.json. Ten further official runs, started together at commit 9e81698e9766b32f63ddc5830e417cda08a6fda8, all succeeded on 12 November 2026; docs/PALOMAR-PREPARATION.md links them. The compared declarations and proofs are unchanged since those runs. In December 2026 the 90 numbered statements were matched by SHA256 to the arXiv v2 source. There has been no external human peer review."
   },
   "fidelity": {
     "divergences": "See docs/ERRATA-AND-DEVIATIONS.md and CORRESPONDENCE.json: 17 designated rendering/scope notes, including four approved conventions not printed in arXiv v2, plus broader generic implementation carriers with proved restricted source views and actual-object/law bindings. The Appendix selection uses the natural-valued numbered A.2/A.3 statements, not their real-valued companion generalizations. No novelty is claimed. Among the compared results: longest-path distance is an extended supremum (Definition 1.2); Theorem 1.4 states one probability-one event for all quantifiers; Theorem 1.6 reads negative times through left limits."
@@ -574,7 +574,7 @@
       "max_rss_kib": 729244,
       "exit_code": 0
     },
-    "official_preflight": "Nine historical official PASS receipts cover fourteen numbered results at their listed commits, under the earlier pipeline 14aa8d6b3c2f14a8540605e37144560b9a00e7e7; see verification/PALOMAR-OFFICIAL-RESULTS.json. Reports are bound to exact commits.",
+    "official_preflight": "Nine historical official PASS receipts cover fourteen numbered results at their listed commits; see verification/PALOMAR-OFFICIAL-RESULTS.json. Ten further official runs at commit 9e81698e9766b32f63ddc5830e417cda08a6fda8 all succeeded; docs/PALOMAR-PREPARATION.md links them. All used the earlier pipeline 14aa8d6b3c2f14a8540605e37144560b9a00e7e7. Reports are bound to exact commits.",
     "principal_configs": "Nine locally validated principal entries: Theorems 1.4, 1.6, 1.7, 1.8, 1.11, 1.12, 1.13 and Propositions 5.9 and 5.16.",
     "portable_comparison_receipts": "verification/PALOMAR-RESULTS.json",
     "official_receipts": "verification/PALOMAR-OFFICIAL-RESULTS.json",

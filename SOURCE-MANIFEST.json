@@ -11227,8 +11227,8 @@
       "sha256": "fea5a6c3363b3b676c85b449a8017447ef175b1f12f1f744cbb287a23811d102"
     },
     "VERIFICATION.md": {
-      "bytes": 5152,
-      "sha256": "1ebf8cb63925a9a2051c21a0450e4765dae5a5a63947f8b3c5dc2a13e79bff29"
+      "bytes": 5303,
+      "sha256": "837714af6f912e7441fdf534b59fbf38ad6edb2992c826bd202271de6d2a1520"
     },
     "comparator.json": {
       "bytes": 534,
@@ -11271,12 +11271,12 @@
       "sha256": "f5f6565870a931c5cd3092df4116259578c260cad1f9bbf4fb22d742721d0179"
     },
     "docs/PALOMAR-PREPARATION.md": {
-      "bytes": 19435,
-      "sha256": "99b7521c6505ffbd00d69ed76924c6ca38ac9cf9af5cf6aaa2d898929254c41d"
+      "bytes": 20808,
+      "sha256": "7c58e58e12429f042bc7f377e42081b41e2522126fe3f98f51b1bc8c74c51a30"
     },
     "formalization.yaml": {
-      "bytes": 35591,
-      "sha256": "b600b4747e9e93791b10f29a4b5643126f4cb89719a6c9c1f7e5b8eb908531f6"
+      "bytes": 35860,
+      "sha256": "13d21e6f4f23365529dad3ece367b6ea0725d3840c4a577e7f2f7ee7680a9bb9"
     },
     "lake-manifest.json": {
       "bytes": 3159,
@@ -11501,7 +11501,7 @@
     "lake-manifest.json": "7b6d6252133a570419651f67cdc3608ed13a26aa6a9e24b18fd94aab51a83a57"
   },
   "file_list_sha256": "7010191b542083918f773fe8a3743721531b8bb2285849b326999bd98ab01d5c",
-  "content_tree_sha256": "e3bfd002948085725a27cc428a991a03706d4a98a9af1eede44fbd0313b4d65d",
+  "content_tree_sha256": "a8ac9127af60ba9aac239e19bc65f1659d2b2b151cef0d8bca98081404e76a9d",
   "base_release_commit": "e1cfdce8ee7882a728df85747040e6969544fcb8",
   "publication_authorized": true,
   "preparation_only": true,
