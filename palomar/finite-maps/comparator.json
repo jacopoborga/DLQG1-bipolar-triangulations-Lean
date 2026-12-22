@@ -1,0 +1,27 @@
+{
+  "challenge_module": "ChallengeFinite",
+  "solution_module": "SolutionFinite",
+  "theorem_names": [
+    "DLQG1.Palomar.thm_1_11",
+    "DLQG1.Palomar.thm_1_12",
+    "DLQG1.Palomar.thm_1_13",
+    "DirectedDistances.PlanarMap.KMSWMapRep.isoSetoid._proof_1",
+    "DirectedDistances.PlanarMap.sourceSinkPathLengthsBase_nonempty",
+    "DirectedDistances.KMSW.kmswCodeStep._proof_1",
+    "DirectedDistances.RandomWalk.instIsProbabilityMeasureFinOfNatNatUniformCodeMeasure",
+    "DirectedDistances.RandomWalk.iidCodeMeasure._proof_4",
+    "DirectedDistances.PlanarMap.SimpleDirectedDartPath._proof_2",
+    "DirectedDistances.PlanarMap.SimpleDirectedDartPath._proof_4",
+    "DirectedDistances.PlanarMap.SimpleDirectedDartPath._proof_6",
+    "DirectedDistances.PlanarMap.SimpleDirectedDartPath._proof_8",
+    "DirectedDistances.KMSW.boundaryHitTime._proof_2",
+    "DirectedDistances.KMSW.boundaryHitTime._proof_4",
+    "DirectedDistances.PaperProofs.Section7.rightBoundaryVertex._proof_2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

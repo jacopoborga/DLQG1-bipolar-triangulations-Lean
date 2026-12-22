@@ -1,0 +1,182 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Directed distances in finite bipolar-oriented triangulations",
+    "description": "A bipolar-oriented triangulation is a finite planar triangulation whose edges are directed without cycles, with one source and one sink. This entry formalizes Theorems 1.11, 1.12 and 1.13 of the paper \"Directed distances in bipolar-oriented triangulations: exact exponents and scaling limits\" by Jacopo Borga and Ewain Gwynne (arXiv:2510.26123v2). They give the order of magnitude of the lengths of longest and shortest directed paths in two models of finite random triangulations. The first is a Boltzmann bipolar-oriented triangulation with right boundary length r and a marked left boundary vertex. Its longest directed path from source to sink has length of order r^(3/2), its shortest one has length at most of order r^(3/4), and some right boundary vertex is at shortest-path distance at least of order r^(3/4) from the source (Theorem 1.11). The second is the map explored in the first n steps of the Kenyon–Miller–Sheffield–Wilson (KMSW) procedure, which builds the uniform infinite bipolar-oriented triangulation from a random walk. Its longest directed path has length of order n^(3/4) (Theorem 1.12). Each lower boundary vertex is joined to the upper boundary, and each upper boundary vertex from the lower boundary, by a directed path of length at most of order n^(3/8), and some lower boundary vertex is at shortest-path distance at least of order n^(3/8) from the start of the root edge (Theorem 1.13). For every δ in (0, 1), each theorem holds with probability at least 1 − δ, with one constant valid for all sizes. The repository formalizes all 90 numbered definitions, theorems, propositions and lemmas of the paper; this entry compares these three theorems with a standalone statement file. The Lean proofs were developed with AI coding agents under Jacopo Borga's supervision.",
+    "authors": [
+      "Jacopo Borga"
+    ],
+    "responsible_maintainers": [
+      "Jacopo Borga"
+    ],
+    "license": "Apache-2.0"
+  },
+  "sources": [
+    {
+      "title": "Directed distances in bipolar-oriented triangulations: exact exponents and scaling limits",
+      "authors": [
+        "Jacopo Borga",
+        "Ewain Gwynne"
+      ],
+      "type": "paper",
+      "id": "arxiv:2510.26123v2",
+      "location": "https://arxiv.org/abs/2510.26123v2",
+      "relationship": "formalizes",
+      "author_endorsement": "other",
+      "note": "Jacopo Borga, an author of the paper, supervised the development and accepted the formal statements of all 90 numbered entries. The formalization follows arXiv version 2 (13 November 2026); CORRESPONDENCE.md records the statement-by-statement correspondence. No endorsement by other paper authors is asserted."
+    }
+  ],
+  "status": {
+    "scope": "Theorems 1.11, 1.12 and 1.13 of arXiv:2510.26123v2. The other compared declarations are facts showing that the objects in these statements are well defined. The repository formalizes all 90 numbered entries of the paper; CORRESPONDENCE.md lists them.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "declaration": "DirectedDistances.Paper.Section1.thm_boltzmann_ldp",
+        "file": "DirectedDistances/Paper/Section1/BoltzmannLDP.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "palomar/finite-maps/comparator.json",
+        "compared_declaration": "DLQG1.Palomar.thm_1_11"
+      },
+      {
+        "declaration": "DirectedDistances.Paper.Section1.thm_cell_ldp",
+        "file": "DirectedDistances/Paper/Section1/CellLDP.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "palomar/finite-maps/comparator.json",
+        "compared_declaration": "DLQG1.Palomar.thm_1_12"
+      },
+      {
+        "declaration": "DirectedDistances.Paper.Section1.thm_cell_sdp",
+        "file": "DirectedDistances/Paper/Section1/CellSDP.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "palomar/finite-maps/comparator.json",
+        "compared_declaration": "DLQG1.Palomar.thm_1_13"
+      }
+    ],
+    "known_gaps": "None in the Solution or the library. The 8 placeholders in ChallengeFinite.lean are the statements to be compared, and are not counted as missing proofs.",
+    "challenge_sorry_count": 8
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex Sol",
+          "OpenAI Codex Luna",
+          "OpenAI Codex Astra",
+          "Anthropic Claude"
+        ],
+        "framework": "Codex and Claude coding agents; Sol agents prepare and independently review this export.",
+        "tool_setup": "Pinned Lean 4.36.0-rc2 / Mathlib, isolated source compilation, axiom probes and fresh Lean kernel replay.",
+        "cost": {
+          "spend_usd": "not separately tracked (existing subscriptions and infrastructure)"
+        },
+        "prompting_notes": "Human supervision covered mathematical interpretation and corrections; separate agent reviews checked correspondence and integrity."
+      },
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex Sol",
+          "OpenAI Codex Luna",
+          "Anthropic Claude"
+        ],
+        "framework": "Codex and Claude coding agents",
+        "tool_setup": "Preparation of the Palomar statement files with unchanged Lean and Mathlib pins: standalone Challenges that import only Mathlib, sandboxed Comparator, NanoDa and Lean checks, metadata and documentation.",
+        "prompting_notes": "Human-directed implementation and separate agent review. In December 2026 Claude agents grouped the compared theorems into two entries, reusing the existing statements and proofs, and wrote the docstrings of the Challenge files."
+      }
+    ],
+    "notes": "AI-assisted proof development and agent review do not replace Lean kernel checks or independent human mathematical review. Model names are family-level disclosures; this snapshot does not assert a complete per-run model ledger or exact spending totals."
+  },
+  "review": {
+    "status": "agent-reviewed",
+    "reviewers": [
+      "Independent coding-agent reviewers"
+    ],
+    "notes": "Separate coding agents reviewed the sources and proofs of the v0.1.0 release and the earlier Palomar statement files, and the author approved that release for publication. For the present two entries, a script confirmed that the compared theorem statements are those of the earlier files (Theorem 1.6 up to named abbreviations), and that every definition reached by the statements is the same in the Challenge and the Solution. Both configurations passed the sandboxed local Comparator with NanoDa, and axiom probes. In December 2026 the 90 numbered statements were matched by SHA256 to the arXiv v2 source. There has been no external human peer review."
+  },
+  "fidelity": {
+    "divergences": "Bipolar-oriented triangulations are given by combinatorial maps with marked source and sink, up to isomorphism. Upper bounds on path lengths are stated with the integer part of the bound, which is equivalent because lengths are integers. docs/ERRATA-AND-DEVIATIONS.md covers the whole paper."
+  },
+  "acknowledgements": "Lean 4, Mathlib, Lake, elan; release workflow adapted from Scott Armstrong.",
+  "classification": {
+    "arxiv": [
+      "math.PR",
+      "math.CO"
+    ],
+    "msc2020": [
+      "60D05",
+      "60F05",
+      "05C10",
+      "40E05"
+    ]
+  },
+  "metadata_standard": {
+    "version": "v0.4",
+    "repository": "mathlib-initiative/formalization.yaml",
+    "revision": "99c678e569c7c4c0772db297c5ddd5e4c9b6322e"
+  },
+  "alignment": {
+    "paper_version": "arXiv:2510.26123v2",
+    "comparator_config": "palomar/finite-maps/comparator.json",
+    "challenge_module": "ChallengeFinite",
+    "solution_module": "SolutionFinite",
+    "statements": [
+      {
+        "source": "Theorem 1.11 (thm-boltzmann-ldp)",
+        "lean": "DLQG1.Palomar.thm_1_11",
+        "module": "SolutionFinite",
+        "status": "proved"
+      },
+      {
+        "source": "Theorem 1.12 (thm-cell-ldp)",
+        "lean": "DLQG1.Palomar.thm_1_12",
+        "module": "SolutionFinite",
+        "status": "proved",
+        "note": "The supremum is stated as the existence of one long path together with an upper bound for every pair of vertices."
+      },
+      {
+        "source": "Theorem 1.13 (thm-cell-sdp)",
+        "lean": "DLQG1.Palomar.thm_1_13",
+        "module": "SolutionFinite",
+        "status": "proved",
+        "note": "The vertex in the last bound is also reachable from the start of the root edge, which is slightly stronger than the printed bound."
+      }
+    ],
+    "supporting_declarations": [
+      "DirectedDistances.PlanarMap.KMSWMapRep.isoSetoid._proof_1",
+      "DirectedDistances.PlanarMap.sourceSinkPathLengthsBase_nonempty",
+      "DirectedDistances.KMSW.kmswCodeStep._proof_1",
+      "DirectedDistances.RandomWalk.instIsProbabilityMeasureFinOfNatNatUniformCodeMeasure",
+      "DirectedDistances.RandomWalk.iidCodeMeasure._proof_4",
+      "DirectedDistances.PlanarMap.SimpleDirectedDartPath._proof_2",
+      "DirectedDistances.PlanarMap.SimpleDirectedDartPath._proof_4",
+      "DirectedDistances.PlanarMap.SimpleDirectedDartPath._proof_6",
+      "DirectedDistances.PlanarMap.SimpleDirectedDartPath._proof_8",
+      "DirectedDistances.KMSW.boundaryHitTime._proof_2",
+      "DirectedDistances.KMSW.boundaryHitTime._proof_4",
+      "DirectedDistances.PaperProofs.Section7.rightBoundaryVertex._proof_2"
+    ],
+    "catalogue": "CORRESPONDENCE.json",
+    "plain_language_accounts": "Module documentation and docstrings of ChallengeFinite.lean; README.md, section \"Palomar entries\""
+  }
+}

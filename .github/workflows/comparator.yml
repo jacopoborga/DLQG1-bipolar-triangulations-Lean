@@ -10,15 +10,7 @@ on:
         type: choice
         options:
           - comparator.json
-          - palomar/principal/busemann.json
-          - palomar/principal/busemann-convergence.json
-          - palomar/principal/busemann-increments.json
-          - palomar/principal/busemann-tails.json
-          - palomar/principal/boltzmann-distances.json
-          - palomar/principal/cell-ldp.json
-          - palomar/principal/cell-sdp.json
-          - palomar/principal/half-plane-reflection.json
-          - palomar/principal/disk-local-limit.json
+          - palomar/finite-maps/comparator.json
 
       request_id:
         description: Exactly 12 lowercase letters or digits for this preflight
@@ -43,14 +35,6 @@ jobs:
       # an empty path here and is refused by the choice list above.
       options: >-
         {"comparator_config_path":"${{ inputs.configuration }}",
-        "formalization_metadata_path":"${{ fromJSON('{"comparator.json":"palomar/entries/appendix-lemmas/formalization.yaml",
-        "palomar/principal/busemann.json":"palomar/entries/busemann/formalization.yaml",
-        "palomar/principal/busemann-convergence.json":"palomar/entries/busemann-convergence/formalization.yaml",
-        "palomar/principal/busemann-increments.json":"palomar/entries/busemann-increments/formalization.yaml",
-        "palomar/principal/busemann-tails.json":"palomar/entries/busemann-tails/formalization.yaml",
-        "palomar/principal/boltzmann-distances.json":"palomar/entries/boltzmann-distances/formalization.yaml",
-        "palomar/principal/cell-ldp.json":"palomar/entries/cell-ldp/formalization.yaml",
-        "palomar/principal/cell-sdp.json":"palomar/entries/cell-sdp/formalization.yaml",
-        "palomar/principal/half-plane-reflection.json":"palomar/entries/half-plane-reflection/formalization.yaml",
-        "palomar/principal/disk-local-limit.json":"palomar/entries/disk-local-limit/formalization.yaml"}')[inputs.configuration] }}",
+        "formalization_metadata_path":"${{ fromJSON('{"comparator.json":"formalization.yaml",
+        "palomar/finite-maps/comparator.json":"palomar/finite-maps/formalization.yaml"}')[inputs.configuration] }}",
         "authorization_relationship":"I am a responsible author or maintainer"}

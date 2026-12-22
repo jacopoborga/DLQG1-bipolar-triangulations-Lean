@@ -83,11 +83,11 @@ jobs:
         run: |
           set -Eeuo pipefail
           python3 -B verification/test_challenge_holes.py
-          lake build Palomar.Pilot.Solution Palomar.AppendixA.Solution
-          lake env lean -j1 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 verification/PalomarPilotAxioms.lean > .lake/release-verification/palomar-pilot-axioms.log
-          python3 -B scripts/check_release.py --axioms PalomarPilot --log .lake/release-verification/palomar-pilot-axioms.log
-          lake env lean -j1 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 verification/PalomarAppendixAxioms.lean > .lake/release-verification/palomar-appendix-axioms.log
-          python3 -B scripts/check_release.py --axioms PalomarAppendix --log .lake/release-verification/palomar-appendix-axioms.log
+          lake build Solution SolutionFinite
+          for probe in PalomarBusemann PalomarFinite; do
+            lake env lean -j1 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 "verification/${probe}Axioms.lean" > ".lake/release-verification/${probe}.log"
+            python3 -B scripts/check_release.py --axioms "$probe" --log ".lake/release-verification/${probe}.log"
+          done
       - name: Retain verification logs
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
