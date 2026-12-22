@@ -1,8 +1,10 @@
 # DLQG1: bipolar triangulations in Lean
 
-A Lean 4 / Mathlib development of **90 numbered definitions, theorems, propositions and lemmas**, including Appendix A, associated with *Directed distances in bipolar-oriented triangulations: exact exponents and scaling limits* by **Jacopo Borga and Ewain Gwynne** ([arXiv:2510.26123](https://arxiv.org/abs/2510.26123)).
+A Lean 4 / Mathlib development of **90 numbered definitions, theorems, propositions and lemmas**, including Appendix A, associated with *Directed distances in bipolar-oriented triangulations: exact exponents and scaling limits* by **Jacopo Borga and Ewain Gwynne** ([arXiv:2510.26123v2](https://arxiv.org/abs/2510.26123v2), version 2 of 13 November 2026).
 
-**Author-approved public release.** The accepted 90-item statements are preserved. The correspondence table uses the current author-supplied manuscript. Additional source-domain views and supporting proofs account for its revised boundary conventions; the general implementation interfaces remain available. The precise rendering conventions are recorded below.
+**Paper version.** All statement numbers, labels and correspondence notes refer to **arXiv version 2**. The 90 numbered statements in its TeX source are byte-identical to those against which the Lean statements were reviewed; see [CORRESPONDENCE.md](CORRESPONDENCE.md). Version 1 (30 October 2025) differs in 19 of the 90 statements and in the numbering of three of them.
+
+**Author-approved public release.** The accepted 90-item statements are preserved. The correspondence table uses arXiv version 2 of the paper. Additional source-domain views and supporting proofs account for that version’s boundary conventions; the general implementation interfaces remain available. The precise rendering conventions are recorded below.
 
 ## What is included
 
@@ -18,7 +20,7 @@ The main entry point is `import DirectedDistances`. It reexports `DirectedDistan
 
 ## Scope and faithfulness
 
-The corrected numbering is **Definition 3.8** for local topology, **Proposition 3.9** for the whole-plane KMSW limit, and **Lemma 3.10** for the infinite-map boundary statement. Public Lean declaration names remain stable. Implementation identifiers such as `D39` retain the original numbering; the correspondence table is authoritative for this manuscript revision.
+The arXiv v2 numbering is **Definition 3.8** for local topology, **Proposition 3.9** for the whole-plane KMSW limit, and **Lemma 3.10** for the infinite-map boundary statement. Public Lean declaration names remain stable. Implementation identifiers such as `D39` retain the arXiv v1 numbering; the correspondence table is authoritative for arXiv v2.
 
 The formalization preserves plane orientation, rotations, incidence, geometric missing edges and the ordered root. Unreachable longest- and shortest-path distances are negative and positive infinity respectively. Simultaneous probability-one statements, equality in law and functional convergence are distinguished.
 
@@ -26,7 +28,7 @@ Definition 3.17 is represented by a source-facing view that combines the general
 
 ## Errata and deviations
 
-There are **17 numbered entries with explicit rendering or scope notes**. The [deviations record](docs/ERRATA-AND-DEVIATIONS.md) gives counts by source section and distinguishes proved source-domain bindings from previously approved conventions that are not yet literal in the supplied text. These notes are part of the correspondence claim.
+There are **17 numbered entries with explicit rendering or scope notes**. The [deviations record](docs/ERRATA-AND-DEVIATIONS.md) gives counts by source section and distinguishes proved source-domain bindings from previously approved conventions that are not literal in the arXiv v2 text. These notes are part of the correspondence claim.
 
 ## Building and verification
 

@@ -1,6 +1,6 @@
 # Errata and deviations
 
-This record concerns the 90 numbered results and their required definitions. It compares the formal statements with the supplied manuscript revision identified in CORRESPONDENCE.json. It contains mathematical scope information, not private development records. The manuscript files are excluded from this repository.
+This record concerns the 90 numbered results and their required definitions. It compares the formal statements with **arXiv version 2** of the paper, [arXiv:2510.26123v2](https://arxiv.org/abs/2510.26123v2) (13 November 2026), called “the manuscript” or “the revised manuscript” below. It contains mathematical scope information, not private development records. The manuscript files are excluded from this repository.
 
 ## Current-source domains and supporting proofs
 
@@ -30,7 +30,7 @@ The revised manuscript incorporates the legal walk-step corrections, time-zero b
 
 ## Scope of the source comparison
 
-All 90 labels and kinds survive. Three entries change number. Compared with the earlier source, 71 statement environments are byte-identical, one differs only in whitespace, and 18 change in content. The audit also inspected relevant standing conventions and the formal definitions; those text counts are not a source-fidelity certificate by themselves. Private annotations and standalone remarks outside the 90-item dependency scope are not included here.
+All 90 labels and kinds survive. Three entries change number. Compared with arXiv version 1 (30 October 2025), 71 statement environments are byte-identical, one differs only in whitespace, and 18 change in content. The audit also inspected relevant standing conventions and the formal definitions; those text counts are not a source-fidelity certificate by themselves. Private annotations and standalone remarks outside the 90-item dependency scope are not included here.
 
 ## Counts by mathematical source
 

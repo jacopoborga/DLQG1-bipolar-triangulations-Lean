@@ -7,6 +7,15 @@
       "Ewain Gwynne"
     ],
     "arxiv": "2510.26123",
+    "arxiv_version": "v2",
+    "arxiv_version_date": "2026-11-13",
+    "arxiv_url": "https://arxiv.org/abs/2510.26123v2",
+    "arxiv_statement_check": {
+      "performed": "2026-12-22",
+      "method": "SHA256 of each statement environment in the arXiv v2 TeX source, from \\begin through \\end, compared with manuscript_statement_sha256; labels, kinds and numbers recomputed from the same source.",
+      "matching_statements": 90,
+      "mismatching_statements": 0
+    },
     "manuscript_revision_sha256": "85306d3050f88727cbff01ea54ca3023f7c75a38ab770e49802108bf87ecc84b",
     "manuscript_distributed": false
   },

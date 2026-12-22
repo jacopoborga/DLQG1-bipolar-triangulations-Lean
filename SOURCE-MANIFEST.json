@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "scope": "Verified 90-item public release with a minimal pinned manual Palomar preflight caller. Accepted Lean sources, pins and correspondence are unchanged. No manuscript, supplementary collection, private history or campaign records.",
+  "scope": "Verified 90-item public release, with the paper reference and correspondence bound to arXiv:2510.26123v2, and a minimal pinned manual Palomar preflight caller. Accepted Lean sources, pins and correspondence are unchanged. No manuscript, supplementary collection, private history or campaign records.",
   "files": {
     ".github/workflows/comparator.yml": {
       "bytes": 1487,
@@ -11,16 +11,16 @@
       "sha256": "d6bf069d676dff583fae89e0b4f062c02516df3a6c3d5674f8e9b9b2db72aba5"
     },
     "CITATION.cff": {
-      "bytes": 928,
-      "sha256": "11413213e8b9ca285be3ff07789d1ef95d4fb2d886d4eba7f0ddd922638b74dd"
+      "bytes": 955,
+      "sha256": "af4868b31d1dd7366e66329e4260232b77cd924895317739887db41cd7858cfc"
     },
     "CORRESPONDENCE.json": {
-      "bytes": 69807,
-      "sha256": "896b0eba4449850bbef79062765d30ea67994556621588bfc75809714b462547"
+      "bytes": 70281,
+      "sha256": "34a96bda3c011e715055a1679f70d7dcd4af0c8a784d8809847569ead674df37"
     },
     "CORRESPONDENCE.md": {
-      "bytes": 24026,
-      "sha256": "bad34f215c24266500dbe683d6f2d7e5b725579d9b966680bc3306b6ead07bf3"
+      "bytes": 24573,
+      "sha256": "0067f3f4f67c47789ddd5e0f4c01e0b179bc8576da5755dc7bcf8c3d352857a0"
     },
     "DirectedDistances.lean": {
       "bytes": 64,
@@ -11103,28 +11103,28 @@
       "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
     },
     "NOTICE": {
-      "bytes": 476,
-      "sha256": "c5d8e9ada2a400a7afe8cd532c49f49d98ba123de611e0e21373772e1d77a4b9"
+      "bytes": 496,
+      "sha256": "4ae42446f4243e41b7517aa2801908db632f7e2ca7d36092e8442e53f90a83f6"
     },
     "PUBLICATION.md": {
       "bytes": 1640,
       "sha256": "f46ed5ae8d972a6a04b2fb942b0ba97494b225117f0c3c660783ea5f6391f590"
     },
     "README.md": {
-      "bytes": 6982,
-      "sha256": "f8cd72cb812f410f571a33f3490f088fc0114b943244fa1f0cde99728b3af62e"
+      "bytes": 7364,
+      "sha256": "f8e05cc7d0ec1ea8bff0b00fe79acbf88e655a797efca87faa3142ef056996af"
     },
     "VERIFICATION.md": {
       "bytes": 4545,
       "sha256": "b7c8a99369d21c7c319ac9f7350b91727226ed58e801c5b62b88dcaf8301076a"
     },
     "docs/ERRATA-AND-DEVIATIONS.md": {
-      "bytes": 8176,
-      "sha256": "ab050246c74150b251e0068438261bcc8128ec68e8349045b8dfa112577895c6"
+      "bytes": 8301,
+      "sha256": "6542f93cdfb478849401478b2f947aee64e33ab996563963441eceafe8e6bed4"
     },
     "formalization.yaml": {
-      "bytes": 3104,
-      "sha256": "19249369c825779db2eceedc3546ed78b7196bb2c21757f9b1f637d694089012"
+      "bytes": 3227,
+      "sha256": "357cf3af4d2ffbeff3c5a518728392829be63be4bd68cbaace073d66a0da288d"
     },
     "lake-manifest.json": {
       "bytes": 3159,
@@ -11205,6 +11205,6 @@
     "lake-manifest.json": "7b6d6252133a570419651f67cdc3608ed13a26aa6a9e24b18fd94aab51a83a57"
   },
   "file_list_sha256": "f228e8d8300b20bd65d7345580944c57f959459476394e147622896b7e9e3e90",
-  "content_tree_sha256": "6d202c93bdf0124ab518f088aab655cbc080873c82129762b29631d005b25ed6",
+  "content_tree_sha256": "dfbcea440e51fc459f8e7e7fd27412ca8aadbaceb461a231e88f0f057dc9b0e5",
   "publication_authorized": true
 }

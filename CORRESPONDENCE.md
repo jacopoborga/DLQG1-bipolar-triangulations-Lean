@@ -1,10 +1,10 @@
 # Paper-to-Lean correspondence
 
-The numbering and labels below are those of the author-supplied manuscript identified by SHA256 `85306d3050f88727cbff01ea54ca3023f7c75a38ab770e49802108bf87ecc84b`. The manuscript itself is not distributed. The table records all 90 entries and their exact public exports.
+The numbering and labels below are those of **arXiv version 2** of the paper, [arXiv:2510.26123v2](https://arxiv.org/abs/2510.26123v2) (13 November 2026). The formal statements were reviewed against the author’s manuscript archive with SHA256 `85306d3050f88727cbff01ea54ca3023f7c75a38ab770e49802108bf87ecc84b`, prepared shortly before version 2 was posted. All 90 numbered statement environments in the arXiv v2 TeX source, from `\begin{…}` through `\end{…}`, have exactly the SHA256 values recorded as `manuscript_statement_sha256` in [CORRESPONDENCE.json](CORRESPONDENCE.json), with the same labels, kinds and numbers. “Current source” and “revised” in the notes below therefore mean arXiv v2. The manuscript itself is not distributed. The table records all 90 entries and their exact public exports.
 
 **Current-source domain bindings are proved and independently reviewed.** The revised Definitions 1.1 and 3.17 use explicit views over unchanged generic carriers, with proved actual-object membership and consumer/law transport. The focused review covers all 90 entries and 97 stable primary exports without added premises. The supporting source-domain verification files passed compilation, 37 axiom probes and fresh kernel replay. See [Errata and deviations](docs/ERRATA-AND-DEVIATIONS.md).
 
-The revised numbering is Definition 3.8 for local topology, Proposition 3.9 for the whole-plane KMSW limit, and Lemma 3.10 for the infinite-map boundary statement. Exact Lean export names are stable.
+The arXiv v2 numbering is Definition 3.8 for local topology, Proposition 3.9 for the whole-plane KMSW limit, and Lemma 3.10 for the infinite-map boundary statement. Exact Lean export names are stable.
 
 The primary export set below remains unchanged. Supporting source-view declarations are recorded separately in the JSON; they are not replacements for the 97 primary exports.
 

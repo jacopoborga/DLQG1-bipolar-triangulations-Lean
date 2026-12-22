@@ -19,10 +19,11 @@
         "Ewain Gwynne"
       ],
       "type": "paper",
-      "id": "arxiv:2510.26123",
+      "id": "arxiv:2510.26123v2",
+      "location": "https://arxiv.org/abs/2510.26123v2",
       "relationship": "formalizes",
       "author_endorsement": "other",
-      "note": "Jacopo Borga supervised development and accepted the 90-item private formalization. Current revised-manuscript correspondence is recorded separately; no endorsement by other paper authors is asserted."
+      "note": "Jacopo Borga supervised development and accepted the 90-item private formalization. The formalization follows arXiv version 2 (13 November 2026); CORRESPONDENCE.md records the statement-by-statement correspondence. No endorsement by other paper authors is asserted."
     }
   ],
   "status": {

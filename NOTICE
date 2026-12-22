@@ -2,7 +2,8 @@ DLQG1-bipolar-triangulations-Lean
 Copyright 2026 Jacopo Borga.
 
 Mathematical source: Directed distances in bipolar-oriented triangulations:
-exact exponents and scaling limits, by Jacopo Borga and Ewain Gwynne.
+exact exponents and scaling limits, by Jacopo Borga and Ewain Gwynne,
+arXiv:2510.26123v2.
 
 Built using Lean 4, Mathlib, Lake and elan. Individual source notices and
 third-party dependency licenses retain their effect.
