@@ -1,0 +1,231 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Tauberian and asymptotic lemmas for directed distances in bipolar-oriented triangulations",
+    "description": "Lemmas A.1–A.6 of Borga–Gwynne: six Tauberian and asymptotic lemmas, with 0 < ν < 1 throughout. Lemma A.1 turns an expansion of order |t|^ν on the unit circle, for a function holomorphic in the unit disk and continuous up to the boundary, into a radial expansion with an explicit constant. Lemmas A.2 and A.3 turn expansions of the characteristic function of a nonnegative integer-valued random variable X, with leading non-smooth term of order |t|^ν or |t|^(1+ν), into the power-law tails P(X > R) ~ a R^(−ν) or a R^(−1−ν), with explicit positive constants a. Lemma A.4 shows that a sine series with nonnegative coefficients and tail sums asymptotic to a positive multiple of k^(−ν) is positive near zero. Lemma A.5 rewrites such a series by summation by parts, as another series and as an improper integral, and Lemma A.6 gives the asymptotics of the corresponding integral. In the paper, these lemmas lead to the tail asymptotics of the Busemann function increments of the uniform infinite bipolar-oriented triangulation (UIBOT). The lemmas come from the paper \"Directed distances in bipolar-oriented triangulations: exact exponents and scaling limits\" by Jacopo Borga and Ewain Gwynne (arXiv:2510.26123v2), which studies longest and shortest directed paths in the UIBOT and in related random maps, and proves exponents for their lengths and stable scaling limits for the associated Busemann functions. This project formalizes all 90 numbered definitions, theorems, propositions and lemmas of the paper in Lean 4. This entry compares only the six lemmas above with a standalone statement file; other main results have their own Comparator configurations. The Lean proofs were developed with AI coding agents under Jacopo Borga's supervision.",
+    "authors": [
+      "Jacopo Borga"
+    ],
+    "responsible_maintainers": [
+      "Jacopo Borga"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "math.PR",
+      "math.CO"
+    ],
+    "msc2020": [
+      "60D05",
+      "60F05",
+      "05C10",
+      "40E05"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Directed distances in bipolar-oriented triangulations: exact exponents and scaling limits",
+      "authors": [
+        "Jacopo Borga",
+        "Ewain Gwynne"
+      ],
+      "type": "paper",
+      "id": "arxiv:2510.26123v2",
+      "location": "https://arxiv.org/abs/2510.26123v2",
+      "relationship": "formalizes",
+      "author_endorsement": "other",
+      "note": "Jacopo Borga, an author of the paper, supervised the development and accepted the formal statements of all 90 numbered entries. The formalization follows arXiv version 2 (13 November 2026); CORRESPONDENCE.md records the statement-by-statement correspondence. No endorsement by other paper authors is asserted."
+    }
+  ],
+  "status": {
+    "scope": "This entry compares Lemmas A.1–A.6 of arXiv:2510.26123v2, selected by comparator.json, with a standalone Challenge. Any other compared declarations in that configuration are auxiliary facts showing that the objects in the statement are well defined. The repository formalizes all 90 numbered entries of the paper; the root formalization.yaml describes the whole project, and docs/ERRATA-AND-DEVIATIONS.md records the rendering and scope notes.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "declaration": "DirectedDistances.Paper.AppendixA.holomorphic_asymptotic",
+        "file": "DirectedDistances/Paper/AppendixA/HolomorphicAsymptotics.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "compared_declaration": "DLQG1.Palomar.AppendixA.holomorphic_asymptotic",
+        "comparison_status": "Local Comparator/Lean/NanoDa and independent statement review passed; official full preflight passed at e2e3be75d8e7b39eaf0d8ce24b504287421c4a41. A later commit requires its own run."
+      },
+      {
+        "declaration": "DirectedDistances.Paper.AppendixA.tauberian",
+        "file": "DirectedDistances/Paper/AppendixA/Tauberian.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "compared_declaration": "DLQG1.Palomar.AppendixA.tauberian",
+        "comparison_status": "Local Comparator/Lean/NanoDa and independent statement review passed; official full preflight passed at e2e3be75d8e7b39eaf0d8ce24b504287421c4a41. A later commit requires its own run."
+      },
+      {
+        "declaration": "DirectedDistances.Paper.AppendixA.tauberian_above_one",
+        "file": "DirectedDistances/Paper/AppendixA/TauberianAboveOne.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "compared_declaration": "DLQG1.Palomar.AppendixA.tauberian_above_one",
+        "comparison_status": "Local Comparator/Lean/NanoDa and independent statement review passed; official full preflight passed at e2e3be75d8e7b39eaf0d8ce24b504287421c4a41. A later commit requires its own run."
+      },
+      {
+        "declaration": "DirectedDistances.Paper.AppendixA.positive_sine",
+        "file": "DirectedDistances/Paper/AppendixA/PositiveSine.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "compared_declaration": "DLQG1.Palomar.AppendixA.positive_sine",
+        "comparison_status": "Local Comparator/Lean/NanoDa and independent statement review passed; official full preflight passed at e2e3be75d8e7b39eaf0d8ce24b504287421c4a41. A later commit requires its own run."
+      },
+      {
+        "declaration": "DirectedDistances.Paper.AppendixA.abel",
+        "file": "DirectedDistances/Paper/AppendixA/Abel.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "compared_declaration": "DLQG1.Palomar.AppendixA.abel",
+        "comparison_status": "Local Comparator/Lean/NanoDa and independent statement review passed; official full preflight passed at e2e3be75d8e7b39eaf0d8ce24b504287421c4a41. A later commit requires its own run."
+      },
+      {
+        "declaration": "DirectedDistances.Paper.AppendixA.riemann",
+        "file": "DirectedDistances/Paper/AppendixA/Riemann.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "compared_declaration": "DLQG1.Palomar.AppendixA.riemann",
+        "comparison_status": "Local Comparator/Lean/NanoDa and independent statement review passed; official full preflight passed at e2e3be75d8e7b39eaf0d8ce24b504287421c4a41. A later commit requires its own run."
+      }
+    ],
+    "sorry_count_scope": "Production and Solution declarations only; the deliberate Challenge holes are counted in challenge_sorry_count.",
+    "challenge_sorry_count": 6
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex Sol",
+          "OpenAI Codex Luna",
+          "OpenAI Codex Astra",
+          "Anthropic Claude"
+        ],
+        "framework": "Codex and Claude coding agents; Sol agents prepare and independently review this export.",
+        "tool_setup": "Pinned Lean 4.36.0-rc2 / Mathlib, isolated source compilation, axiom probes and fresh Lean kernel replay.",
+        "cost": {
+          "spend_usd": "not separately tracked (existing subscriptions and infrastructure)"
+        },
+        "prompting_notes": "Human supervision covered mathematical interpretation and corrections; separate agent reviews checked correspondence and integrity."
+      },
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex Sol",
+          "OpenAI Codex Luna"
+        ],
+        "framework": "Codex coding agents",
+        "tool_setup": "Bounded Palomar preparation with unchanged Lean/Mathlib pins; standalone Challenges under exact per-file import allowlists (including one documented public Lean core meta import for Proposition 5.16), sandboxed Comparator, NanoDa and Lean checks; metadata, documentation and manual workflow drafts.",
+        "prompting_notes": "Human-directed parallel implementation and separate review. Bounded Astra review covered the final Proposition 5.16 source/configuration scope; proof implementation was performed by Sol/Luna workers. Source statements and the complete 90-entry correspondence are preserved."
+      }
+    ],
+    "notes": "AI-assisted proof development and agent review do not replace Lean kernel checks or independent human mathematical review. Model names are family-level disclosures; this snapshot does not assert a complete per-run model ledger or exact spending totals."
+  },
+  "review": {
+    "status": "agent-reviewed; v0.1.0 author-approved for public release",
+    "reviewers": [
+      "Independent coding-agent reviewers"
+    ],
+    "notes": "The v0.1.0 release has source and proof reviews by separate coding agents, proved bindings to the paper's standing domains, and the author's approval for publication. Each of the ten Comparator configurations passed a sandboxed local Comparator run with NanoDa, Lean's kernel and axiom probes. Separate source-fidelity reviews of the Appendix lemmas and the theorem entries found no blocker. Nine configurations have recorded passes of Palomar's official mechanical workflow at the commits listed in verification/PALOMAR-OFFICIAL-RESULTS.json. Ten further official runs, started together at commit 9e81698e9766b32f63ddc5830e417cda08a6fda8, all succeeded on 12 November 2026; docs/PALOMAR-PREPARATION.md links them. The compared declarations and proofs are unchanged since those runs. In December 2026 the 90 numbered statements were matched by SHA256 to the arXiv v2 source. There has been no external human peer review."
+  },
+  "fidelity": {
+    "divergences": "See docs/ERRATA-AND-DEVIATIONS.md and CORRESPONDENCE.json: 17 designated rendering/scope notes, including four approved conventions not printed in arXiv v2, plus broader generic implementation carriers with proved restricted source views and actual-object/law bindings. The Appendix selection uses the natural-valued numbered A.2/A.3 statements, not their real-valued companion generalizations. No novelty is claimed. Among the compared results: longest-path distance is an extended supremum (Definition 1.2); Theorem 1.4 states one probability-one event for all quantifiers; Theorem 1.6 reads negative times through left limits."
+  },
+  "alignment": {
+    "paper_version": "arXiv:2510.26123v2",
+    "comparator_config": "comparator.json",
+    "challenge_module": "Palomar.AppendixA.Challenge",
+    "solution_module": "Palomar.AppendixA.Solution",
+    "statements": [
+      {
+        "source": "Lemma A.1 (lem-holo-asymp)",
+        "lean": "DLQG1.Palomar.AppendixA.holomorphic_asymptotic",
+        "module": "Palomar.AppendixA.Solution",
+        "status": "proved",
+        "note": "Abstract holomorphic-function statement unchanged; revision repairs signed absolute-error estimate without changing conclusion."
+      },
+      {
+        "source": "Lemma A.2 (lem-tauberian)",
+        "lean": "DLQG1.Palomar.AppendixA.tauberian",
+        "module": "Palomar.AppendixA.Solution",
+        "status": "proved",
+        "note": "Statement body unchanged; Appendix standing X changed from nonnegative real to integer. Formalized tauberian has X : Omega -> Nat."
+      },
+      {
+        "source": "Lemma A.3 (lem-tauberian')",
+        "lean": "DLQG1.Palomar.AppendixA.tauberian_above_one",
+        "module": "Palomar.AppendixA.Solution",
+        "status": "proved",
+        "note": "Statement body unchanged; Appendix standing X changed from nonnegative real to integer. Formalized DirectedDistances.Paper.AppendixA.tauberian_above_one has X : Omega -> Nat."
+      },
+      {
+        "source": "Lemma A.4 (lem:bound-im-part)",
+        "lean": "DLQG1.Palomar.AppendixA.positive_sine",
+        "module": "Palomar.AppendixA.Solution",
+        "status": "proved",
+        "note": "Sequence/tail statement unchanged; revised split-and-summation-by-parts proof replaces divergent Cauchy-Schwarz estimate."
+      },
+      {
+        "source": "Lemma A.5 (lem:abel)",
+        "lean": "DLQG1.Palomar.AppendixA.abel",
+        "module": "Palomar.AppendixA.Solution",
+        "status": "proved",
+        "note": "The printed statement is the same in arXiv v1 and v2."
+      },
+      {
+        "source": "Lemma A.6 (lem:riemann)",
+        "lean": "DLQG1.Palomar.AppendixA.riemann",
+        "module": "Palomar.AppendixA.Solution",
+        "status": "proved",
+        "note": "The printed statement is the same in arXiv v1 and v2."
+      }
+    ],
+    "catalogue": "CORRESPONDENCE.json",
+    "plain_language_accounts": "README.md, section \"Results compared for Palomar\""
+  },
+  "acknowledgements": "Lean 4, Mathlib, Lake, elan; release workflow adapted from Scott Armstrong.",
+  "metadata_standard": {
+    "version": "v0.4",
+    "repository": "mathlib-initiative/formalization.yaml",
+    "revision": "99c678e569c7c4c0772db297c5ddd5e4c9b6322e"
+  }
+}

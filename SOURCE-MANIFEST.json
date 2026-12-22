@@ -1,10 +1,10 @@
 {
   "format_version": 1,
-  "scope": "Accepted 90-entry public formalization bound to arXiv:2510.26123v2, with ten Palomar Comparator configurations (six Appendix lemmas together; Theorems 1.4, 1.6, 1.7, 1.8, 1.11, 1.12, 1.13 and Propositions 5.9 and 5.16 separately) and one overlapping Lemma A.2 pilot. The eleven Challenge files contain 141 deliberate theorem holes; production and Solution files contain none. No manuscript, supplementary collection, private history or campaign records.",
+  "scope": "Accepted 90-entry public formalization bound to arXiv:2510.26123v2, with ten Palomar Comparator configurations (six Appendix lemmas together; Theorems 1.4, 1.6, 1.7, 1.8, 1.11, 1.12, 1.13 and Propositions 5.9 and 5.16 separately), each with its own metadata file, and one overlapping Lemma A.2 pilot. The eleven Challenge files contain 141 deliberate theorem holes; production and Solution files contain none. No manuscript, supplementary collection, private history or campaign records.",
   "files": {
     ".github/workflows/comparator.yml": {
-      "bytes": 1487,
-      "sha256": "1b6d2ff23b97fb328f3e5a6b4dad2c557a219bd86488bfe00b286d1549f34e0e"
+      "bytes": 2724,
+      "sha256": "bb82ac09f9b04578f4435a33dfff720083fdb37d817510c3cfb8f2fe42f680c2"
     },
     ".github/workflows/lean.yml": {
       "bytes": 4405,
@@ -11147,8 +11147,8 @@
       "sha256": "195956d4a64ec11106395ffba209189f8880d5d36130eeed4a0894c466e6774a"
     },
     "Palomar/Principal/BusemannConvergence/Challenge.lean": {
-      "bytes": 54646,
-      "sha256": "948448c38ccc0b691e08e06d7de288a8cff4b3ca1b531a881d1b58e2593ec297"
+      "bytes": 54647,
+      "sha256": "9b241c70bc9b460456800bfd993055acd630f3ec1f8595b5fb5d9a69d5ca49af"
     },
     "Palomar/Principal/BusemannConvergence/Solution.lean": {
       "bytes": 5740,
@@ -11223,8 +11223,8 @@
       "sha256": "575a59d3eeb54e8fe87d753b8a27e23a02d1617c7098bf92cd2319868a4b98a1"
     },
     "README.md": {
-      "bytes": 16650,
-      "sha256": "fea5a6c3363b3b676c85b449a8017447ef175b1f12f1f744cbb287a23811d102"
+      "bytes": 18011,
+      "sha256": "dc1b2a960897a35693503bad9a5de484423547719563d7008de3869e8432ab79"
     },
     "VERIFICATION.md": {
       "bytes": 5303,
@@ -11271,12 +11271,12 @@
       "sha256": "f5f6565870a931c5cd3092df4116259578c260cad1f9bbf4fb22d742721d0179"
     },
     "docs/PALOMAR-PREPARATION.md": {
-      "bytes": 20808,
-      "sha256": "7c58e58e12429f042bc7f377e42081b41e2522126fe3f98f51b1bc8c74c51a30"
+      "bytes": 21126,
+      "sha256": "e652e277c55e91d5d93a474b1e535794c2d9dea7b80a4a9a21cdd401de5ce188"
     },
     "formalization.yaml": {
-      "bytes": 35860,
-      "sha256": "13d21e6f4f23365529dad3ece367b6ea0725d3840c4a577e7f2f7ee7680a9bb9"
+      "bytes": 37145,
+      "sha256": "f9e6e771486ce5eed81c9d87ad67d08dbc88eb6493fb87a3576a09d0a5b203b5"
     },
     "lake-manifest.json": {
       "bytes": 3159,
@@ -11293,6 +11293,46 @@
     "palomar/comparator-pilot.json": {
       "bytes": 275,
       "sha256": "6e5c37230839d1285343c179a0fbebbca2c359411f04acf167058f050cbb9062"
+    },
+    "palomar/entries/appendix-lemmas/formalization.yaml": {
+      "bytes": 13742,
+      "sha256": "24c2531ed10cccaca3c5a27c2ce54befa5413ad27cec5b590482c492790ddaed"
+    },
+    "palomar/entries/boltzmann-distances/formalization.yaml": {
+      "bytes": 9309,
+      "sha256": "c8cc0634a7793f47f920c9796b68c29a334617b1ab1e08fbb64d9a52779149ad"
+    },
+    "palomar/entries/busemann-convergence/formalization.yaml": {
+      "bytes": 12046,
+      "sha256": "fcc47ff559ce0632f6ed685a515bbaa4452e64a7664f09dea430c5845d11effd"
+    },
+    "palomar/entries/busemann-increments/formalization.yaml": {
+      "bytes": 10731,
+      "sha256": "9e6e2aa9a1b0393b249acab3e51b5784b3e2107a3d618c5ae32968f0cb143a48"
+    },
+    "palomar/entries/busemann-tails/formalization.yaml": {
+      "bytes": 10830,
+      "sha256": "21872637855432411404bcfb224d542a54cb26673e40b9a0af4e39737d3ed436"
+    },
+    "palomar/entries/busemann/formalization.yaml": {
+      "bytes": 10678,
+      "sha256": "be2c47fd6a2aaeecdfb1e7cb8ce14e335d3897a15fa2dfc4ed8b00ba7a01931a"
+    },
+    "palomar/entries/cell-ldp/formalization.yaml": {
+      "bytes": 8798,
+      "sha256": "17c690a5b99711774547d5d99d0e1fe3c91d7484b0dd139798806f9d8b342d93"
+    },
+    "palomar/entries/cell-sdp/formalization.yaml": {
+      "bytes": 9295,
+      "sha256": "866c1e037b4566c880fa4c25f4191552c0f5924f1e11d7590c91feaf698728d6"
+    },
+    "palomar/entries/disk-local-limit/formalization.yaml": {
+      "bytes": 11067,
+      "sha256": "9f0be39648b3d537a494e764bedfaab04f085fd670a19062853a2fac6300888a"
+    },
+    "palomar/entries/half-plane-reflection/formalization.yaml": {
+      "bytes": 10514,
+      "sha256": "9912e0442c979a26f9e46b534fb66fa960ef55cf11eb4059a33c0c260a4485ba"
     },
     "palomar/principal/boltzmann-distances.json": {
       "bytes": 765,
@@ -11480,7 +11520,7 @@
     },
     "verification/expected-challenge-holes.json": {
       "bytes": 21824,
-      "sha256": "6f9983f584810f6b35d201479bbdd90ad136bb26cf5593620504bdfd605bdebd"
+      "sha256": "995b0fcb0e062d8b46b72102ded97f94653d1d6ff166137034b799d5b7fcec35"
     },
     "verification/expected-exports.json": {
       "bytes": 39510,
@@ -11500,8 +11540,8 @@
     "lakefile.toml": "2889e6e90572981eb440ef5aaeb2448119d2aca24340e41dc6486318fb9e4c28",
     "lake-manifest.json": "7b6d6252133a570419651f67cdc3608ed13a26aa6a9e24b18fd94aab51a83a57"
   },
-  "file_list_sha256": "7010191b542083918f773fe8a3743721531b8bb2285849b326999bd98ab01d5c",
-  "content_tree_sha256": "a8ac9127af60ba9aac239e19bc65f1659d2b2b151cef0d8bca98081404e76a9d",
+  "file_list_sha256": "4ffe98253c0059c76486eb53eafbda4c833009b8e376cb949d5f98228faeb462",
+  "content_tree_sha256": "48e182f744033f7233899d8e19fd88a579970c5dd67c929f7580d7c99f4e12e9",
   "base_release_commit": "e1cfdce8ee7882a728df85747040e6969544fcb8",
   "publication_authorized": true,
   "preparation_only": true,

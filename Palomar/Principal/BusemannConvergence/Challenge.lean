@@ -19,7 +19,7 @@ public import Mathlib.Probability.Martingale.OptionalStopping
 public import Mathlib.Probability.Moments.SubGaussian
 /-! Theorem 1.6 (arXiv:2510.26123v2): the rescaled LDP and SDP Busemann functions converge in law,
 in the local Skorokhod topology on the line, to two-sided processes built from 2/3-stable and
-4/3-stable Levy processes. Negative times are read through left limits. The construction facts and
+4/3-stable Lévy processes. Negative times are read through left limits. The construction facts and
 Theorem 1.4 are restated here because the limits concern the same Busemann functions. -/
 public section
 namespace DirectedDistances.KMSW

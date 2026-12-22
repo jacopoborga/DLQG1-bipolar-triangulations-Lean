@@ -51,18 +51,20 @@ The axiom probes list every advertised wrapper and the required implementation e
 
 [Palomar](https://palomar-registry.org/) records machine-checked Lean results. Each entry compares a standalone statement file (the Challenge) with this library’s proofs (the Solution). Ten configurations select **fifteen of the 90 entries**; the other 75 are checked by the build, axiom probes and kernel replay described above, not by a separate Challenge. [VERIFICATION.md](VERIFICATION.md) and the [official receipts](verification/PALOMAR-OFFICIAL-RESULTS.json) record what was run and at which commit.
 
-| Paper result (arXiv v2) | Configuration | Compared declaration | Notes |
-|---|---|---|---|
-| Theorem 1.4 | [`busemann.json`](palomar/principal/busemann.json) | `DLQG1.Palomar.Principal.busemann` | [coverage](docs/PALOMAR-BUSEMANN.md) |
-| Theorem 1.6 | [`busemann-convergence.json`](palomar/principal/busemann-convergence.json) | `DLQG1.Palomar.Principal.busemann_convergence` | [coverage](docs/PALOMAR-CONVERGENCE.md) |
-| Theorem 1.7 | [`busemann-increments.json`](palomar/principal/busemann-increments.json) | `DLQG1.Palomar.Principal.busemann_increments` | [coverage](docs/PALOMAR-BUSEMANN-PROPERTIES.md) |
-| Theorem 1.8 | [`busemann-tails.json`](palomar/principal/busemann-tails.json) | `DLQG1.Palomar.Principal.busemann_tails` | [coverage](docs/PALOMAR-BUSEMANN-PROPERTIES.md) |
-| Theorem 1.11 | [`boltzmann-distances.json`](palomar/principal/boltzmann-distances.json) | `DLQG1.Palomar.Principal.boltzmann_distances` | [coverage](docs/PALOMAR-BOLTZMANN-DISTANCES.md) |
-| Theorem 1.12 | [`cell-ldp.json`](palomar/principal/cell-ldp.json) | `DLQG1.Palomar.Principal.cell_ldp` | [coverage](docs/PALOMAR-CELLLDP.md) |
-| Theorem 1.13 | [`cell-sdp.json`](palomar/principal/cell-sdp.json) | `DLQG1.Palomar.Principal.cell_sdp` | [coverage](docs/PALOMAR-CELLSDP.md) |
-| Proposition 5.9 | [`half-plane-reflection.json`](palomar/principal/half-plane-reflection.json) | `DLQG1.Palomar.Principal.half_plane_reflection` | [coverage](docs/PALOMAR-HALF-PLANE-REFLECTION.md) |
-| Proposition 5.16 | [`disk-local-limit.json`](palomar/principal/disk-local-limit.json) | `DLQG1.Palomar.Principal.disk_local_limit` | [coverage](docs/PALOMAR-DISK-LOCAL-LIMIT.md) |
-| Lemmas A.1–A.6 | [`comparator.json`](comparator.json) | six lemmas in `DLQG1.Palomar.AppendixA` | module documentation |
+| Paper result (arXiv v2) | Configuration | Entry metadata | Compared declaration | Notes |
+|---|---|---|---|---|
+| Theorem 1.4 | [`busemann.json`](palomar/principal/busemann.json) | [`busemann`](palomar/entries/busemann/formalization.yaml) | `DLQG1.Palomar.Principal.busemann` | [coverage](docs/PALOMAR-BUSEMANN.md) |
+| Theorem 1.6 | [`busemann-convergence.json`](palomar/principal/busemann-convergence.json) | [`busemann-convergence`](palomar/entries/busemann-convergence/formalization.yaml) | `DLQG1.Palomar.Principal.busemann_convergence` | [coverage](docs/PALOMAR-CONVERGENCE.md) |
+| Theorem 1.7 | [`busemann-increments.json`](palomar/principal/busemann-increments.json) | [`busemann-increments`](palomar/entries/busemann-increments/formalization.yaml) | `DLQG1.Palomar.Principal.busemann_increments` | [coverage](docs/PALOMAR-BUSEMANN-PROPERTIES.md) |
+| Theorem 1.8 | [`busemann-tails.json`](palomar/principal/busemann-tails.json) | [`busemann-tails`](palomar/entries/busemann-tails/formalization.yaml) | `DLQG1.Palomar.Principal.busemann_tails` | [coverage](docs/PALOMAR-BUSEMANN-PROPERTIES.md) |
+| Theorem 1.11 | [`boltzmann-distances.json`](palomar/principal/boltzmann-distances.json) | [`boltzmann-distances`](palomar/entries/boltzmann-distances/formalization.yaml) | `DLQG1.Palomar.Principal.boltzmann_distances` | [coverage](docs/PALOMAR-BOLTZMANN-DISTANCES.md) |
+| Theorem 1.12 | [`cell-ldp.json`](palomar/principal/cell-ldp.json) | [`cell-ldp`](palomar/entries/cell-ldp/formalization.yaml) | `DLQG1.Palomar.Principal.cell_ldp` | [coverage](docs/PALOMAR-CELLLDP.md) |
+| Theorem 1.13 | [`cell-sdp.json`](palomar/principal/cell-sdp.json) | [`cell-sdp`](palomar/entries/cell-sdp/formalization.yaml) | `DLQG1.Palomar.Principal.cell_sdp` | [coverage](docs/PALOMAR-CELLSDP.md) |
+| Proposition 5.9 | [`half-plane-reflection.json`](palomar/principal/half-plane-reflection.json) | [`half-plane-reflection`](palomar/entries/half-plane-reflection/formalization.yaml) | `DLQG1.Palomar.Principal.half_plane_reflection` | [coverage](docs/PALOMAR-HALF-PLANE-REFLECTION.md) |
+| Proposition 5.16 | [`disk-local-limit.json`](palomar/principal/disk-local-limit.json) | [`disk-local-limit`](palomar/entries/disk-local-limit/formalization.yaml) | `DLQG1.Palomar.Principal.disk_local_limit` | [coverage](docs/PALOMAR-DISK-LOCAL-LIMIT.md) |
+| Lemmas A.1–A.6 | [`comparator.json`](comparator.json) | [`appendix-lemmas`](palomar/entries/appendix-lemmas/formalization.yaml) | six lemmas in `DLQG1.Palomar.AppendixA` | module documentation |
+
+Each configuration has its own `formalization.yaml` with its own title and abstract, in the folder linked under “Entry metadata”. The root [formalization.yaml](formalization.yaml) describes the whole project.
 
 Besides its main result, a configuration may compare auxiliary facts showing that the objects in the statement are well defined. These are not separate results; the coverage notes list them.
 
@@ -78,7 +80,7 @@ The **UIBOT** is the uniform infinite bipolar-oriented triangulation, built by t
 - **Theorem 1.12 (longest paths in a cell).** For each δ in (0, 1) there is one A > 1 such that, for every n ≥ 1, with probability at least 1 − δ the largest LDP between two vertices of M(0,n) is between n^(3/4)/A and A n^(3/4).
 - **Theorem 1.13 (shortest paths in a cell).** For each δ in (0, 1) there is one A > 1 such that, for every n ≥ 1, with probability at least 1 − δ: every lower boundary vertex of M(0,n) has SDP at most A n^(3/8) to some upper boundary vertex; every upper boundary vertex is reached from some lower boundary vertex with SDP at most A n^(3/8); and some lower boundary vertex to the right of the root edge is at SDP at least n^(3/8)/A from x₀.
 - **Proposition 5.9 (reflection symmetry).** The uniform infinite boundary-channeled half-plane triangulation (UIBHBOT), with its marked boundary edge, has the same law as its mirror image.
-- **Proposition 5.16 (local limit).** Let ℓ_n be positive integers with n − ℓ_n in {0, 3, 6, …} and ℓ_n between √n/A and A√n for some A > 1. Take the finite boundary-channeled maps of the paper with boundary parameter ℓ_n, sampled uniformly, with an independent uniform mark among the ℓ_n missing boundary edges. They converge in law to the UIBHBOT in the local (Benjamini–Schramm) topology.
+- **Proposition 5.16 (local limit).** Here n ≥ 1 sets the size of the finite map: the map has n − 1 non-boundary edges, and the walk that encodes it has n steps. Let ℓ_n be positive integers with n − ℓ_n in {0, 3, 6, …} and ℓ_n between √n/A and A√n for some A > 1. Choose a map uniformly among the boundary-channeled bipolar-oriented triangulations with ℓ_n + 1 left boundary edges, one right boundary edge and n − 1 non-boundary edges; boundary-channeled means that no non-boundary edge points to a boundary vertex other than the sink. Declare every left boundary edge missing except the one ending at the sink, and mark one of the ℓ_n missing edges uniformly at random. As n → ∞, the marked map converges in law to the UIBHBOT in the local (Benjamini–Schramm) topology.
 - **Lemma A.1.** Let ψ be continuous on the closed unit disk and holomorphic inside, with ψ(e^(it)) = 1 + c|t|^ν + o(|t|^ν) as t ↓ 0 and the conjugate coefficient as t ↑ 0, where 0 < ν < 1 and Re c ≠ 0. Then ψ(1 − r) = 1 + b r^ν + o(r^ν) as r ↓ 0, with b = Re(c)/cos(πν/2) ≠ 0.
 - **Lemma A.2.** If the generating function of a nonnegative integer-valued X has such an expansion on the unit circle, then Re c < 0 and P(X > R) = a R^(−ν) + o(R^(−ν)), with a = −Re(c)/(Γ(1−ν) cos(πν/2)) > 0.
 - **Lemma A.3.** If the expansion is instead 1 + i c₁ t + c₂|t|^(1+ν) + o(|t|^(1+ν)) as t ↓ 0, with the conjugate of c₂ as t ↑ 0, c₁ > 0 and c₂ not real, then Im c₂ < 0 and P(X > R) = a R^(−1−ν) + o(R^(−1−ν)), with a = −ν Im(c₂)/(Γ(1−ν) cos(πν/2)) > 0.

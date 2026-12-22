@@ -110,7 +110,7 @@
     },
     {
       "path": "Palomar/Principal/BusemannConvergence/Challenge.lean",
-      "sha256": "948448c38ccc0b691e08e06d7de288a8cff4b3ca1b531a881d1b58e2593ec297",
+      "sha256": "9b241c70bc9b460456800bfd993055acd630f3ec1f8595b5fb5d9a69d5ca49af",
       "config": "palomar/principal/busemann-convergence.json",
       "solution_path": "Palomar/Principal/BusemannConvergence/Solution.lean",
       "declarations": [

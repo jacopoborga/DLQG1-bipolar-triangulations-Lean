@@ -2,7 +2,7 @@
   "version": "v0.4",
   "project": {
     "name": "Directed distances in bipolar-oriented triangulations: exact exponents and scaling limits (Lean formalization)",
-    "description": "This project formalizes in Lean 4 the 90 numbered definitions, theorems, propositions and lemmas of the paper \"Directed distances in bipolar-oriented triangulations: exact exponents and scaling limits\" by Jacopo Borga and Ewain Gwynne (arXiv:2510.26123v2). The paper studies longest and shortest directed paths in the uniform infinite bipolar-oriented triangulation (UIBOT), which is built from a random walk in the plane by the Kenyon-Miller-Sheffield-Wilson (KMSW) procedure. The principal results are the following. For both longest and shortest paths, there is a unique Busemann function, which measures relative directed distance to infinity from the boundary vertices of the future part of the map. Its increments are independent, with explicit power-law tail exponents. After rescaling, it converges in law to a two-sided process built from 2/3-stable Levy processes for longest paths, and from 4/3-stable Levy processes for shortest paths. In a cell explored in n steps, longest directed paths have length of order n^(3/4) and shortest-path distances between boundary vertices are of order n^(3/8); analogous bounds, in terms of the right boundary length, hold for finite Boltzmann bipolar-oriented triangulations. An associated infinite half-plane triangulation is invariant in law under reflection and is the local limit of uniform finite triangulations. Six Tauberian and asymptotic lemmas from the appendix are also included. The Comparator selections cover fifteen of the 90 entries: Theorems 1.4, 1.6, 1.7, 1.8, 1.11, 1.12 and 1.13, Propositions 5.9 and 5.16, and Lemmas A.1 to A.6. The proofs were developed with AI coding agents under Jacopo Borga's supervision.",
+    "description": "This project formalizes in Lean 4 the 90 numbered definitions, theorems, propositions and lemmas of the paper \"Directed distances in bipolar-oriented triangulations: exact exponents and scaling limits\" by Jacopo Borga and Ewain Gwynne (arXiv:2510.26123v2). The paper studies longest and shortest directed paths in the uniform infinite bipolar-oriented triangulation (UIBOT), which is built from a random walk in the plane by the Kenyon–Miller–Sheffield–Wilson (KMSW) procedure. The principal results are the following. For both longest and shortest paths, there is a unique Busemann function, which measures relative directed distance to infinity from the boundary vertices of the future part of the map. Its increments are independent, with explicit power-law tail exponents. After rescaling, it converges in law to a two-sided process built from 2/3-stable Lévy processes for longest paths, and from 4/3-stable Lévy processes for shortest paths. In a cell explored in n steps, longest directed paths have length of order n^(3/4) and shortest-path distances between boundary vertices are of order n^(3/8); analogous bounds, in terms of the right boundary length, hold for finite Boltzmann bipolar-oriented triangulations. An associated infinite half-plane triangulation is invariant in law under reflection and is the local limit of uniform finite triangulations. Six Tauberian and asymptotic lemmas from the appendix are also included. The Comparator selections cover fifteen of the 90 entries: Theorems 1.4, 1.6, 1.7, 1.8, 1.11, 1.12 and 1.13, Propositions 5.9 and 5.16, and Lemmas A.1 to A.6. The proofs were developed with AI coding agents under Jacopo Borga's supervision.",
     "authors": [
       "Jacopo Borga"
     ],
@@ -23,11 +23,11 @@
       "location": "https://arxiv.org/abs/2510.26123v2",
       "relationship": "formalizes",
       "author_endorsement": "other",
-      "note": "Jacopo Borga supervised development and accepted the 90-item private formalization. The formalization follows arXiv version 2 (13 November 2026); CORRESPONDENCE.md records the statement-by-statement correspondence. No endorsement by other paper authors is asserted."
+      "note": "Jacopo Borga, an author of the paper, supervised the development and accepted the formal statements of all 90 numbered entries. The formalization follows arXiv version 2 (13 November 2026); CORRESPONDENCE.md records the statement-by-statement correspondence. No endorsement by other paper authors is asserted."
     }
   ],
   "status": {
-    "scope": "All 90 numbered entries of arXiv:2510.26123v2, with their required definitions and proof dependencies: 97 primary exports and proved views of the paper's standing domains. Remarks, conjectures and open problems are not formalized. The 17 rendering/scope notes, including four conventions not printed in the paper, are in docs/ERRATA-AND-DEVIATIONS.md. Ten Comparator configurations select fifteen of the entries: the six Appendix lemmas (comparator.json) and one configuration each for Theorems 1.4, 1.6, 1.7, 1.8, 1.11, 1.12, 1.13 and Propositions 5.9 and 5.16 (palomar/principal/). The remaining entries are checked by the Lean build, axiom probes and kernel replay, but are not compared with a standalone Challenge.",
+    "scope": "All 90 numbered entries of arXiv:2510.26123v2, with their required definitions and proof dependencies: 97 primary exports and proved views of the paper's standing domains. Remarks, conjectures and open problems are not formalized. The 17 rendering/scope notes, including four conventions not printed in the paper, are in docs/ERRATA-AND-DEVIATIONS.md. Ten Comparator configurations select fifteen of the entries: the six Appendix lemmas (comparator.json) and one configuration each for Theorems 1.4, 1.6, 1.7, 1.8, 1.11, 1.12, 1.13 and Propositions 5.9 and 5.16 (palomar/principal/). Each configuration has its own metadata file under palomar/entries/; this file describes the whole project. The remaining entries are checked by the Lean build, axiom probes and kernel replay, but are not compared with a standalone Challenge.",
     "sorry_count": 0,
     "sorry_in_definitions": 0,
     "axioms": [
@@ -543,7 +543,8 @@
     "approved_unprinted_conventions": 4,
     "palomar_preparation": "docs/PALOMAR-PREPARATION.md",
     "paper_version": "arXiv:2510.26123v2",
-    "plain_language_accounts": "README.md, section \"Results compared for Palomar\""
+    "plain_language_accounts": "README.md, section \"Results compared for Palomar\"",
+    "entry_metadata": "palomar/entries/<entry>/formalization.yaml, one per Comparator configuration"
   },
   "palomar_preparation": {
     "baseline_public_revision": "e1cfdce8ee7882a728df85747040e6969544fcb8",
@@ -603,6 +604,18 @@
       "palomar/principal/disk-local-limit.json"
     ],
     "optional_pilot_counted_as_intended": false,
-    "current_results": "verification/PALOMAR-CURRENT-RESULTS.json"
+    "current_results": "verification/PALOMAR-CURRENT-RESULTS.json",
+    "entry_metadata": {
+      "palomar/principal/busemann.json": "palomar/entries/busemann/formalization.yaml",
+      "palomar/principal/busemann-convergence.json": "palomar/entries/busemann-convergence/formalization.yaml",
+      "palomar/principal/busemann-increments.json": "palomar/entries/busemann-increments/formalization.yaml",
+      "palomar/principal/busemann-tails.json": "palomar/entries/busemann-tails/formalization.yaml",
+      "palomar/principal/boltzmann-distances.json": "palomar/entries/boltzmann-distances/formalization.yaml",
+      "palomar/principal/cell-ldp.json": "palomar/entries/cell-ldp/formalization.yaml",
+      "palomar/principal/cell-sdp.json": "palomar/entries/cell-sdp/formalization.yaml",
+      "palomar/principal/half-plane-reflection.json": "palomar/entries/half-plane-reflection/formalization.yaml",
+      "palomar/principal/disk-local-limit.json": "palomar/entries/disk-local-limit/formalization.yaml",
+      "comparator.json": "palomar/entries/appendix-lemmas/formalization.yaml"
+    }
   }
 }
