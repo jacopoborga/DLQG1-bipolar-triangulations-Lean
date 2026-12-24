@@ -11284,6 +11284,6 @@
   "content_tree_sha256": "9a3b9a1ecb8c1534079cb483f4ab4d787c47f0e68eb6a68f4332cf70f2d80fd8",
   "base_release_commit": "e1cfdce8ee7882a728df85747040e6969544fcb8",
   "publication_authorized": true,
-  "preparation_only": true,
-  "publication_authorization_scope": "Public preparation branch only, after independent review under existing authorization; intake/registration remain unauthorized."
+  "preparation_only": false,
+  "publication_authorization_scope": "Published on the main branch with the author's authorization. The author submitted both Palomar entries and requested their registration: PALOMAR-2026-12-23-000138 and PALOMAR-2026-12-24-000041, both at commit a170514a1bd78efecfef8c6bf2676d1910afbebd."
 }
