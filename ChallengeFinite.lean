@@ -28,11 +28,14 @@ triangulations: exact exponents and scaling limits*, arXiv:2510.26123v2.
 
 * `thm_1_11`: in a Boltzmann bipolar-oriented triangulation with right boundary length `r`, longest
   directed paths from source to sink have length of order `r ^ (3/2)`, shortest ones have length at
-  most of order `r ^ (3/4)`, and some right boundary vertex is at that distance from the source.
+  most of order `r ^ (3/4)`, and some right boundary vertex is at shortest-path distance at least of
+  order `r ^ (3/4)` from the source.
 * `thm_1_12`: the longest directed path in an `n`-step cell of the uniform infinite bipolar-oriented
   triangulation (UIBOT) has length of order `n ^ (3/4)`.
-* `thm_1_13`: shortest directed paths between boundary vertices of such a cell have lengths of
-  order `n ^ (3/8)`.
+* `thm_1_13`: in such a cell, each lower boundary vertex is joined to some upper boundary vertex,
+  and each upper boundary vertex is reached from some lower one, by a directed path of length at
+  most of order `n ^ (3/8)`. Some lower boundary vertex to the right of the root edge is at
+  shortest-path distance at least of that order from the start of the root edge.
 
 Each theorem has one constant `A` for each error probability `δ`, valid for all sizes. The other
 `sorry`s are facts showing that the definitions make sense. All of them are proved in the Solution.

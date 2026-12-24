@@ -51,10 +51,12 @@ The axiom probes list every advertised wrapper and the required implementation e
 
 [Palomar](https://palomar-registry.org/) records machine-checked Lean results. Each entry compares a standalone statement file (the Challenge), which imports only Mathlib, with this library’s proofs (the Solution). Two entries cover the main theorems of the paper.
 
-| Entry | Paper results (arXiv v2) | Statements | Proofs | Configuration | Metadata |
-|---|---|---|---|---|---|
-| Busemann functions for directed distances in the uniform infinite bipolar-oriented triangulation | Theorems 1.4, 1.6, 1.7 and 1.8 | [Challenge.lean](Challenge.lean) | [Solution.lean](Solution.lean) | [comparator.json](comparator.json) | [formalization.yaml](formalization.yaml) |
-| Directed distances in finite bipolar-oriented triangulations | Theorems 1.11, 1.12 and 1.13 | [ChallengeFinite.lean](ChallengeFinite.lean) | [SolutionFinite.lean](SolutionFinite.lean) | [palomar/finite-maps/comparator.json](palomar/finite-maps/comparator.json) | [palomar/finite-maps/formalization.yaml](palomar/finite-maps/formalization.yaml) |
+| Entry | Palomar ID | Paper results (arXiv v2) | Statements | Proofs | Configuration | Metadata |
+|---|---|---|---|---|---|---|
+| Busemann functions for directed distances in the uniform infinite bipolar-oriented triangulation | [PALOMAR-2026-12-23-000138](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000138&version=1) | Theorems 1.4, 1.6, 1.7 and 1.8 | [Challenge.lean](Challenge.lean) | [Solution.lean](Solution.lean) | [comparator.json](comparator.json) | [formalization.yaml](formalization.yaml) |
+| Directed distances in finite bipolar-oriented triangulations | [PALOMAR-2026-12-24-000041](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000041&version=1) | Theorems 1.11, 1.12 and 1.13 | [ChallengeFinite.lean](ChallengeFinite.lean) | [SolutionFinite.lean](SolutionFinite.lean) | [palomar/finite-maps/comparator.json](palomar/finite-maps/comparator.json) | [palomar/finite-maps/formalization.yaml](palomar/finite-maps/formalization.yaml) |
+
+Both entries were registered at commit `a170514a1bd78efecfef8c6bf2676d1910afbebd`. The `main` branch may later differ from that commit.
 
 In each Challenge, every definition and theorem has a docstring that gives its meaning in the paper’s terms. The compared theorems are `DLQG1.Palomar.thm_1_4`, `thm_1_6`, `thm_1_7`, `thm_1_8`, `thm_1_11`, `thm_1_12` and `thm_1_13`. Each configuration also compares some facts showing that the objects in the statements are well defined; these are not separate results. The other 83 of the 90 entries are checked by the build, axiom probes and kernel replay described above, not by a Challenge.
 

@@ -31,8 +31,8 @@
       "sha256": "761f94c7ef3829c5c6e0d36a233a406c847ae994a124d3e82981c6bc6d56718f"
     },
     "ChallengeFinite.lean": {
-      "bytes": 35264,
-      "sha256": "b5a5e95cb5d13e7f87efc505a8bd72438e3c63614af8738f2ff7fd22fe800b5b"
+      "bytes": 35557,
+      "sha256": "0ad806252b6c04c18e5b7ad905105ee95834dee3524a64d2c1490c0497fd8f42"
     },
     "DirectedDistances.lean": {
       "bytes": 64,
@@ -11143,8 +11143,8 @@
       "sha256": "c67be687c1ea336402927b5de3fde565f4e82fad0f985a7e97e07e8dbe6f7db2"
     },
     "README.md": {
-      "bytes": 13486,
-      "sha256": "dc562aebea4d848d916389def937c102aa3d8c792ae67661215f759e38b5e324"
+      "bytes": 13860,
+      "sha256": "c01c1774797236c538b5ca0ef6da13be03285f93249144a5360dfa6336902dc3"
     },
     "Solution.lean": {
       "bytes": 11443,
@@ -11167,8 +11167,8 @@
       "sha256": "6542f93cdfb478849401478b2f947aee64e33ab996563963441eceafe8e6bed4"
     },
     "docs/PALOMAR-PREPARATION.md": {
-      "bytes": 4601,
-      "sha256": "ded636dace12fc423ec809c5a7823885a1a42826e74b991022da1107b3ef56bc"
+      "bytes": 4875,
+      "sha256": "a97cfbea11b72863c509af5767b9882ee093664243ad265e7beabd640226315c"
     },
     "formalization.yaml": {
       "bytes": 12583,
@@ -11260,7 +11260,7 @@
     },
     "verification/expected-challenge-holes.json": {
       "bytes": 4035,
-      "sha256": "061b933476209abe4b548abc629a92837ac1ede2e63f41bcd62b5aba4a5d5354"
+      "sha256": "b54fc5eb02f727d7a07225494d4c035378b8fce383bdfa31563b1c05cb9926b5"
     },
     "verification/expected-exports.json": {
       "bytes": 28129,
@@ -11281,7 +11281,7 @@
     "lake-manifest.json": "7b6d6252133a570419651f67cdc3608ed13a26aa6a9e24b18fd94aab51a83a57"
   },
   "file_list_sha256": "098524e9f15cce66d7a90079ae9ba5aea44096166964c905053d617615f0c4c0",
-  "content_tree_sha256": "b92e9229c8b7d6e99afdaff2505271db6cc346430df9b2845bced871ead18844",
+  "content_tree_sha256": "9a3b9a1ecb8c1534079cb483f4ab4d787c47f0e68eb6a68f4332cf70f2d80fd8",
   "base_release_commit": "e1cfdce8ee7882a728df85747040e6969544fcb8",
   "publication_authorized": true,
   "preparation_only": true,

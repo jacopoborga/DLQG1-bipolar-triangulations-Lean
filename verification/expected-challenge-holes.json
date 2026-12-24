@@ -55,7 +55,7 @@
    ]
   },
   "ChallengeFinite.lean": {
-   "sha256": "b5a5e95cb5d13e7f87efc505a8bd72438e3c63614af8738f2ff7fd22fe800b5b",
+   "sha256": "0ad806252b6c04c18e5b7ad905105ee95834dee3524a64d2c1490c0497fd8f42",
    "theorems": [
     "DLQG1.Palomar.thm_1_11",
     "DLQG1.Palomar.thm_1_12",

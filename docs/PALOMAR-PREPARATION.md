@@ -1,6 +1,9 @@
 # Palomar preparation
 
-This repository is prepared for two Palomar entries. Nothing has been submitted or registered.
+This repository is prepared for two Palomar entries. Both are registered, at commit `a170514a1bd78efecfef8c6bf2676d1910afbebd`:
+
+- Entry 1: [PALOMAR-2026-12-23-000138](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000138&version=1).
+- Entry 2: [PALOMAR-2026-12-24-000041](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000041&version=1).
 
 | | Entry 1 | Entry 2 |
 |---|---|---|
